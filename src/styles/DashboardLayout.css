@@ -1,0 +1,46 @@
+/* src/styles/DashboardLayout.css */
+
+/* รีเซ็ตค่าพื้นฐาน */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+}
+
+/* ภาชนะหลักของแอปพลิเคชัน */
+.app-layout {
+    display: flex;
+    height: 100vh; /* ทำให้ Layout เต็มความสูงของหน้าจอ */
+    overflow: hidden; /* ป้องกัน scrollbar คู่ */
+}
+
+/* พื้นที่ทำงานหลัก (Header + Content) */
+.main-area {
+    flex: 1; /* ใช้พื้นที่ที่เหลือทั้งหมด */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #fff; /* สีเทาอ่อนพื้นหลังของ Main Content */
+    padding-top: 20px;
+    overflow-y: auto; /* อนุญาตให้ Scroll ได้เฉพาะส่วน Main Area */
+}
+
+/* ภาชนะเนื้อหาหลัก (แสดงผล <Outlet />) */
+.main-content-wrapper {
+    padding: 20px;
+    flex-grow: 1;
+    width: 100%;
+}
+
+/* ปรับแต่ง scrollbar ให้ดูดีขึ้น (สำหรับ browser ที่รองรับ) */
+.main-area::-webkit-scrollbar {
+    width: 8px;
+}
+.main-area::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+}

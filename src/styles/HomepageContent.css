@@ -1,0 +1,17 @@
+/* src/styles/HomepageContent.css */
+
+.home-content {
+    /* ทำให้ Content Area เป็นสีขาวตาม Figma */
+    background-color: #D9D9D9; 
+    
+    /* 🎯 ทำให้ Content Area กางออกเต็มความกว้าง */
+    width: 100%; 
+    
+    /* 🎯 ทำให้ Content Area กางออกเต็มความสูงที่เหลือ */
+    height: 100%; 
+
+    /* เพิ่ม Padding ภายในกล่องสีขาว */
+    padding: 30px; 
+    border-radius: 8px; /* ถ้าต้องการขอบมน */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}

@@ -1,0 +1,69 @@
+
+.stepper-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    padding-top: 1rem;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    cursor: default;
+    flex-shrink: 0;
+}
+
+.step-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: #d1d5db;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1rem;
+    z-index: 10;
+    transition: background-color 0.3s;
+}
+
+.step.completed .step-icon {
+    background-color: #E57200;
+    font-size: 1.2rem;
+}
+
+.step.current .step-icon {
+    background-color: #E57200;
+    box-shadow: 0 0 0 5px rgba(229, 114, 0, 0.2);
+}
+
+.step-label {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: #6b7280;
+    text-align: center;
+    max-width: 80px;
+}
+
+.step.completed .step-label,
+.step.current .step-label {
+    color: #111827;
+    font-weight: 600;
+}
+
+.step-line {
+    flex-grow: 1;
+    height: 2px;
+    background-color: #d1d5db;
+    margin: 0 -10px;
+    z-index: 1;
+    transition: background-color 0.3s;
+}
+
+.step-line.completed {
+    background-color: #E57200;
+}

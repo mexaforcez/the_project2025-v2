@@ -1,0 +1,86 @@
+/* Container หลักของ Header */
+.app-header {
+    /* กำหนดให้ header มีการจัดวางแบบ Flexbox เพื่อกระจายองค์ประกอบ */
+    display: flex;
+    justify-content: space-between; /* ให้ช่องค้นหาอยู่ซ้าย และ user info อยู่ขวา */
+    align-items: center;
+    
+    /* สไตล์ Container รอบนอกสีเทาอ่อน */
+    background-color: #fff; /* สีเทาอ่อน */
+    padding: 15px 30px; /* เพิ่ม padding ทั้งด้านบน/ล่าง/ซ้าย/ขวา */
+    margin: 10px; /* จัดขอบ */
+    border-radius: 15px; /* มุมโค้งมนตามรูปภาพ */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    
+}
+
+/* 1. ส่วนช่องค้นหา */
+.main-search-container {
+    display: flex; /* ใช้ Flexbox เพื่อให้ input และ button อยู่ติดกัน */
+    max-width: 600px; /* จำกัดความกว้างของช่องค้นหา */
+    width: 100%;
+    /* จัดสไตล์ของกล่องค้นหาสีขาวให้เหมือนรูปภาพ */
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.search-input {
+    flex-grow: 1; /* ให้ input ขยายเต็มพื้นที่ที่เหลือ */
+    padding: 10px 15px;
+    border: none;
+    outline: none; /* ลบเส้นขอบเมื่อ focus */
+    font-size: 16px;
+    border-radius: 4px 0 0 4px; /* มุมโค้งมนเฉพาะด้านซ้าย */
+}
+
+.search-submit-button {
+    /* สไตล์ปุ่มค้นหาสีส้มตามรูปภาพ */
+    background-color: #f78d1f; /* สีส้ม */
+    color: white;
+    border: none;
+    padding: 0 20px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* ระยะห่างระหว่าง Icon และข้อความ */
+    border-radius: 0 4px 4px 0; /* มุมโค้งมนเฉพาะด้านขวา */
+    transition: background-color 0.2s;
+}
+
+.search-submit-button:hover {
+    background-color: #e07b16; /* สีส้มเข้มขึ้นเมื่อ hover */
+}
+
+/* 2. ส่วนข้อมูลผู้ใช้ */
+.user-info-section {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.user-avatar-img {
+    /* สไตล์รูปภาพ Avatar */
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; /* ทำให้เป็นวงกลม */
+    object-fit: cover;
+    margin-right: 10px;
+    /* เพิ่มขอบสีทอง/เหลืองตามรูปภาพ */
+    border: 2px solid #a88b48; 
+}
+
+.user-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    margin-right: 5px;
+}
+
+.dropdown-icon {
+    /* ทำให้ไอคอนดรอปดาวน์อยู่ตรงกลาง */
+    display: flex;
+    align-items: center;
+    color: #333; /* สีของไอคอน */
+}
