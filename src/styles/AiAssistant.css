@@ -1,0 +1,127 @@
+.ai-container {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 120px); /* ลบความสูงของ Header ออก */
+  padding: 24px;
+  gap: 20px;
+  background-color: #f8f9fa;
+  box-sizing: border-box; /* สำคัญมาก: ให้ padding ไม่ไปเพิ่มความกว้าง container */
+  overflow: hidden;
+}
+
+.ai-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ai-header h2 {
+  color: #333333; /* สีเทาเข้มมาก */
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700; /* เพิ่มความหนาให้ดูเป็นหัวข้อหลัก */
+}
+
+.ai-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* แบ่งครึ่งซ้ายขวา */
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ฝั่ง PDF */
+.pdf-section {
+  background: white;
+  border-radius: 12px;
+  border: 2px dashed #e0e0e0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.upload-label {
+  cursor: pointer;
+  padding: 20px;
+  color: #666;
+  text-align: center;
+}
+
+/* ฝั่ง Chat */
+.chat-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.send-btn {
+  background: #333;       /* สีพื้นหลังของปุ่ม (ตอนนี้เป็นสีดำ) */
+  color: white;           /* สีของตัวอักษรคำว่า "ส่ง" */
+  border: none;
+  padding: 0 16px;        /* 16px คือความกว้างซ้าย-ขวาของปุ่ม */
+  border-radius: 8px;     /* ความโค้งของมนขอบปุ่ม */
+  cursor: pointer;
+  
+  /* ถ้าอยากให้ปุ่มกว้างขึ้น ให้แก้ตรงนี้ */
+  min-width: 80px;        /* เพิ่มตัวเลขนี้เพื่อให้ปุ่มดูยาวขึ้น */
+  height: 40px;           /* เพิ่มความสูงของปุ่ม */
+}
+.prompt-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prompt-chip {
+  background: #fff3e0; /* สีส้มอ่อนให้เข้ากับธีมอัยการของคุณ */
+  border: 1px solid #ff9800;
+  color: #e65100;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.prompt-chip:hover {
+  background: #ff9800;
+  color: white;
+}
+
+.chat-window {
+  flex: 1;
+  background: #fdfdfd;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.chat-input-area {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input-area input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.export-btn {
+  background: #ff9800;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.export-btn:disabled {
+  background: #ccc;
+}

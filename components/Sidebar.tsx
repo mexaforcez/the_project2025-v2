@@ -13,7 +13,7 @@ interface MenuItem {
 
 const menuItems: MenuItem[] = [
   { label: 'หน้าหลัก', path: '/home', icon: 'material-symbols:home-rounded' }, 
-  // แก้ไข path ให้ตรงกับที่กำหนดใน Routes
+  { label: 'ระบบช่วยสร้างรายงาน', path: '/aiassistant', icon: 'material-symbols:edit-document-rounded' }, 
   { label: 'แบบฟอร์มรายงาน', path: '/report-form', icon: 'material-symbols:description-outline-rounded' }, 
   { label: 'จัดการเอกสาร', path: '/manage', icon: 'material-symbols:edit-document-rounded' }, 
 ];
