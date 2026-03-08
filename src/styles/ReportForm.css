@@ -241,12 +241,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     cursor: pointer;
     opacity: 0; /* ซ่อนไอคอนลูกศรเดิม */
 }
-/* จัดแนวช่องเวลาให้ตรงกับช่องวันที่ */
-.form-grid-three .time-group label {
-    /* visibility: hidden;
-    height: 0;
-    margin-bottom: 0; */
-}
 
 /* ============================================================
    6. ส่วนกล่องข้อมูลสีเข้ม (Step 2-5)

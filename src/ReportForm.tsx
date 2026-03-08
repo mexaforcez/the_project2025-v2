@@ -1,15 +1,12 @@
-// src/ReportForm.tsx
 import React, { useState } from 'react';
 import './styles/ReportForm.css';
-import Stepper from '../components/Stepper'; 
+import Stepper from '../components/Stepper';
 
-// --- Component ย่อยสำหรับแถวกรอกข้อมูล (ใช้ Grid 80px 1fr ตาม CSS เดิม) ---
+// --- Component ย่อยสำหรับแถวกรอกข้อมูล ---
 const PersonInputRow = ({ label, index, person, onUpdate, titleOptions, isFirst }: any) => (
     <div className="person-row">
-        {/* แสดง "ผู้เสียหาย/ผู้ต้องหา" เฉพาะแถวแรกของกลุ่ม */}
         <div className="person-label">{isFirst ? label : ""}</div>
         <div className="person-fields">
-            {/* คำนำหน้า */}
             <div className="form-group person-title">
                 <label style={{ display: isFirst ? 'block' : 'none' }}>คำนำหน้า</label>
                 <div className="select-wrapper">
@@ -22,7 +19,6 @@ const PersonInputRow = ({ label, index, person, onUpdate, titleOptions, isFirst 
                 </div>
             </div>
             
-            {/* ชื่อ */}
             <div className="form-group person-name">
                 <label style={{ display: isFirst ? 'block' : 'none' }}>ชื่อ</label>
                 <input 
@@ -33,7 +29,6 @@ const PersonInputRow = ({ label, index, person, onUpdate, titleOptions, isFirst 
                 />
             </div>
             
-            {/* นามสกุล */}
             <div className="form-group person-surname">
                 <label style={{ display: isFirst ? 'block' : 'none' }}>นามสกุล</label>
                 <input 
@@ -47,8 +42,8 @@ const PersonInputRow = ({ label, index, person, onUpdate, titleOptions, isFirst 
     </div>
 );
 
-const Step1Content = ({ victims, setVictims, suspects, setSuspects, otherState, titleOptions }: any) => {
-    
+// --- Content แต่ละ Step ---
+const Step1Content = ({ victims, setVictims, suspects, setSuspects, incidentDate, setIncidentDate, incidentTime, setIncidentTime, titleOptions }: any) => {
     const updatePerson = (list: any[], setList: Function, index: number, field: string, value: string) => {
         const newList = [...list];
         newList[index] = { ...newList[index], [field]: value };
@@ -62,9 +57,7 @@ const Step1Content = ({ victims, setVictims, suspects, setSuspects, otherState, 
 
     return (
         <div className="details-section animate-fade-in">
-            <h2 className="section-title">1. ข้อเท็จจริง</h2>
-
-            {/* กลุ่มผู้เสียหาย */}
+            {/* ส่วนผู้เสียหาย */}
             <div className="person-container">
                 <div className="counter-header">
                     <div className="person-label">ผู้เสียหาย</div>
@@ -78,9 +71,7 @@ const Step1Content = ({ victims, setVictims, suspects, setSuspects, otherState, 
                     </div>
                 </div>
                 {victims.map((v: any, i: number) => (
-                    <PersonInputRow 
-                        key={`v-${i}`} index={i} person={v} 
-                        isFirst={i === 0} titleOptions={titleOptions}
+                    <PersonInputRow key={`v-${i}`} index={i} person={v} label="ผู้เสียหาย" isFirst={i === 0} titleOptions={titleOptions}
                         onUpdate={(idx: any, f: any, val: any) => updatePerson(victims, setVictims, idx, f, val)}
                     />
                 ))}
@@ -88,7 +79,7 @@ const Step1Content = ({ victims, setVictims, suspects, setSuspects, otherState, 
 
             <hr className="divider-dashed" />
 
-            {/* กลุ่มผู้ต้องหา */}
+            {/* ส่วนผู้ต้องหา */}
             <div className="person-container">
                 <div className="counter-header">
                     <div className="person-label">ผู้ต้องหา</div>
@@ -102,155 +93,134 @@ const Step1Content = ({ victims, setVictims, suspects, setSuspects, otherState, 
                     </div>
                 </div>
                 {suspects.map((s: any, i: number) => (
-                    <PersonInputRow 
-                        key={`s-${i}`}  index={i} person={s} 
-                        isFirst={i === 0} titleOptions={titleOptions}
+                    <PersonInputRow key={`s-${i}`} index={i} person={s} label="ผู้ต้องหา" isFirst={i === 0} titleOptions={titleOptions}
                         onUpdate={(idx: any, f: any, val: any) => updatePerson(suspects, setSuspects, idx, f, val)}
                     />
                 ))}
             </div>
 
-            {/* Date, Time, and Location */}
             <div className="form-grid-three">
-                {/* ช่องวันที่ */}
                 <div className="form-group">
                     <label>วันที่เกิดเหตุ</label>
-                    <div className="input-with-icon">
-                        <input 
-                            type="date" 
-                            value={otherState.incidentDate} 
-                            onChange={(e) => otherState.setIncidentDate(e.target.value)}
-                            required 
-                        />
-                        <span className="input-icon calendar-icon"></span>
-                    </div>
+                    <input type="date" value={incidentDate} onChange={(e) => setIncidentDate(e.target.value)} required />
                 </div>
-
-                {/* ช่องเวลา */}
-                <div className="form-group time-group">
+                <div className="form-group">
                     <label>เวลาเกิดเหตุ</label>
-                    <div className="input-with-icon">
-                        <input 
-                            type="time" 
-                            step="1" 
-                            value={otherState.incidentTime} 
-                            onChange={(e) => otherState.setIncidentTime(e.target.value)}
-                            required
-                        />
-                    <span className="input-icon clock-icon"></span>
+                    <input type="time" value={incidentTime} onChange={(e) => setIncidentTime(e.target.value)} required />
                 </div>
-            </div>
-
-                {/* ช่องสถานที่ */}
-                <div className="form-group location-group">
-                    <label>สถานที่เกิดเหตุ</label>
-                        <input 
-                            type="text" 
-                            value={otherState.incidentLocation} 
-                            onChange={(e) => otherState.setIncidentLocation(e.target.value)} 
-                            placeholder="ระบุสถานที่ที่เกิดเหตุโดยละเอียด" 
-                        />
-                </div>
-            </div>
-
-            <div className="form-group">
-                <label>ลักษณะการทำร้าย</label>
-                <textarea rows={3} value={otherState.offenseNature} onChange={(e) => otherState.setOffenseNature(e.target.value)} placeholder="อธิบายการกระทำผิด..." />
-            </div>
-
-            <div className="form-group">
-                <label>อาวุธที่ใช้</label>
-                <textarea rows={2} value={otherState.seizedItems} onChange={(e) => otherState.setSeizedItems(e.target.value)} placeholder="ระบุวัตถุ/อาวุธที่ใช้..." />
             </div>
         </div>
     );
 };
 
-// --- Step 2-5 (เหมือนเดิม) ---
-const Step2Content = () => <div className="details-section animate-fade-in"><div className="info-box"><h2 className="section-title">2. ประเด็นปัญหาทางกฎหมาย</h2><textarea rows={5} placeholder="ระบุประเด็นหลัก..."></textarea></div></div>;
-const Step3Content = () => <div className="details-section animate-fade-in"><div className="info-box"><h2 className="section-title">3. ข้อกฎหมายที่เกี่ยวข้อง</h2><textarea rows={5} placeholder="อ้างอิงมาตรา..."></textarea></div></div>;
-const Step4Content = () => <div className="details-section animate-fade-in"><div className="info-box"><h2 className="section-title">4. ข้อคิดเห็นทางกฎหมาย</h2><textarea rows={5} placeholder="สรุปความเห็น..."></textarea></div></div>;
-const Step5Content = () => <div className="details-section animate-fade-in"><div className="info-box"><h2 className="section-title">5. ความเห็นเพิ่มเติม (ถ้ามี)</h2><textarea rows={5} placeholder="ข้อเสนอแนะ..."></textarea></div></div>;
+// Step 2-4: เพิ่ม Props เพื่อรับค่าไปเก็บใน State
+const StepContentBox = ({ title, placeholder, value, onChange }: any) => (
+    <div className="details-section animate-fade-in">
+        <div className="info-box">
+            <h2 className="section-title">{title}</h2>
+            <textarea rows={8} placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)}></textarea>
+        </div>
+    </div>
+);
 
 const ReportForm = () => {
     const [currentStep, setCurrentStep] = useState(1);
     const [selectedCategory, setSelectedCategory] = useState('');
-    const [selectedCaseType, setSelectedCaseType] = useState('');
+    
+    // 1. ชื่อตัวแปรหลัก (Sync กับเพื่อน)
+    const [casetype, setCasetype] = useState(''); 
+    const [fact_summary, setFact_summary] = useState('');
+    const [legal_basis, setLegal_basis] = useState('');
+    const [prosecutor_opinion, setProsecutor_opinion] = useState('');
 
-    // --- State สำหรับข้อมูลบุคคล (เป็น Array) ---
+    // 2. ตัวแปรช่วย (ช่วยให้กรอกง่าย แต่ตอนส่งต้องเอามาประกอบกัน)
     const [victims, setVictims] = useState([{ title: '', firstName: '', lastName: '' }]);
     const [suspects, setSuspects] = useState([{ title: '', firstName: '', lastName: '' }]);
-
-    // State อื่นๆ
     const [incidentDate, setIncidentDate] = useState('');
     const [incidentTime, setIncidentTime] = useState('');
-    const [incidentLocation, setIncidentLocation] = useState('');
-    const [offenseNature, setOffenseNature] = useState('');
-    const [seizedItems, setSeizedItems] = useState('');
 
     const titleOptions = ['นาย', 'นาง', 'นางสาว'];
-    const steps = [{ label: 'ข้อเท็จจริง' }, { label: 'ประเด็นปัญหา' }, { label: 'ข้อกฎหมาย' }, { label: 'ข้อคิดเห็น' }, { label: 'เพิ่มเติม' }];
+    const steps = [{ label: 'ข้อเท็จจริง' }, { label: 'สรุปข้อเท็จจริง' }, { label: 'ข้อกฎหมาย' }, { label: 'ข้อคิดเห็น' }];
+
+    // ฟังก์ชันรวมข้อมูลเพื่อส่ง API
+    const handleGenerateReport = () => {
+        // รวมชื่อ: "นายกิตติพงษ์ ทองดี, นางสาวสมศรี มีสุข"
+        const victim_name = victims.map(v => `${v.title}${v.firstName} ${v.lastName}`).join(', ');
+        const suspect_name = suspects.map(s => `${s.title}${s.firstName} ${s.lastName}`).join(', ');
+        const event_date = `${incidentDate} เวลา ${incidentTime} น.`;
+
+        const finalData = {
+            victim_name,
+            suspect_name,
+            event_date,
+            fact_summary,
+            legal_basis,
+            prosecutor_opinion,
+            casetype
+        };
+
+        console.log("ส่งข้อมูลก้อนนี้ไปให้เพื่อน:", finalData);
+        alert("สร้างรายงานสำเร็จ! ดูข้อมูลใน Console");
+        // ตรงนี้สามารถใส่ axios.post(url, finalData) ได้เลย
+    };
 
     const renderStepContent = () => {
-        const otherState = { incidentDate, setIncidentDate, incidentTime, setIncidentTime, incidentLocation, setIncidentLocation, offenseNature, setOffenseNature, seizedItems, setSeizedItems };
-        
         switch (currentStep) {
-            case 1: return <Step1Content victims={victims} setVictims={setVictims} suspects={suspects} setSuspects={setSuspects} otherState={otherState} titleOptions={titleOptions} />;
-            case 2: return <Step2Content />;
-            case 3: return <Step3Content />;
-            case 4: return <Step4Content />;
-            case 5: return <Step5Content />;
+            case 1: 
+                return <Step1Content 
+                    victims={victims} setVictims={setVictims} 
+                    suspects={suspects} setSuspects={setSuspects}
+                    incidentDate={incidentDate} setIncidentDate={setIncidentDate}
+                    incidentTime={incidentTime} setIncidentTime={setIncidentTime}
+                    titleOptions={titleOptions} 
+                />;
+            case 2: 
+                return <StepContentBox title="2. สรุปข้อเท็จจริง" placeholder="ระบุประเด็นหลัก..." value={fact_summary} onChange={setFact_summary} />;
+            case 3: 
+                return <StepContentBox title="3. ข้อกฎหมายที่เกี่ยวข้อง" placeholder="อ้างอิงมาตรา..." value={legal_basis} onChange={setLegal_basis} />;
+            case 4: 
+                return <StepContentBox title="4. ข้อคิดเห็นทางกฎหมาย" placeholder="สรุปความเห็นของอัยการ..." value={prosecutor_opinion} onChange={setProsecutor_opinion} />;
             default: return null;
         }
     };
 
-    
-
     return (
         <div className="report-form-container">
             <h1 className="form-title">แบบฟอร์มความเห็นและคำสั่งของพนักงานอัยการ (อ.ก.4)</h1>
-            <form className="form-content" onSubmit={(e) => e.preventDefault()}>
+            <div className="form-content">
                 <div className="form-group select-550">
                     <label>เลือกหมวดหมู่คดี</label>
-                    <div className="select-wrapper">
-                        <select value={selectedCategory} onChange={(e) => {setSelectedCategory(e.target.value); setSelectedCaseType('');}}>
-                            <option value="" disabled>เลือกหมวดหมู่คดี</option>
-                            <option value="criminal">คดีอาญา</option>
-                            <option value="civil">คดีแพ่ง</option>
-                        </select>
-                    </div>
+                    <select value={selectedCategory} onChange={(e) => {setSelectedCategory(e.target.value); setCasetype('');}}>
+                        <option value="" disabled>เลือกหมวดหมู่คดี</option>
+                        <option value="criminal">คดีอาญา</option>
+                    </select>
                 </div>
 
                 {selectedCategory && (
                     <div className="form-group animate-fade-in select-550">
                         <label>เลือกประเภทคดี</label>
-                        <div className="select-wrapper">
-                            <select value={selectedCaseType} onChange={(e) => setSelectedCaseType(e.target.value)}>
-                                <option value="" disabled>เลือกประเภทคดี</option>
-                                {selectedCategory === 'criminal' ? 
-                                    ['ทำร้ายร่างกาย', 'ฆาตกรรม', 'ยาเสพติด'].map(t => <option key={t} value={t}>{t}</option>) :
-                                    ['คดีมรดก', 'คดีที่ดิน'].map(t => <option key={t} value={t}>{t}</option>)
-                                }
-                            </select>
-                        </div>
+                        <select value={casetype} onChange={(e) => setCasetype(e.target.value)}>
+                            <option value="" disabled>เลือกประเภทคดี</option>
+                            {['ทำร้ายร่างกาย', 'ฆาตกรรม', 'ยาเสพติด'].map(t => <option key={t} value={t}>{t}</option>)}
+                        </select>
                     </div>
                 )}
 
-                {selectedCaseType && (
+                {casetype && (
                     <>
                         <Stepper currentStep={currentStep} steps={steps} />
                         {renderStepContent()}
                         <div className="form-actions">
-                            <button type="button" className="btn btn-cancel" onClick={() => currentStep > 1 ? setCurrentStep(currentStep-1) : setSelectedCaseType('')}>
+                            <button type="button" className="btn btn-cancel" onClick={() => currentStep > 1 ? setCurrentStep(currentStep-1) : setCasetype('')}>
                                 {currentStep > 1 ? 'ย้อนกลับ' : 'ยกเลิก'}
                             </button>
-                            <button type="button" className="btn btn-submit" onClick={() => currentStep < 5 ? setCurrentStep(currentStep+1) : console.log('Submit')}>
-                                {currentStep < 5 ? 'ต่อไป' : 'ส่งรายงาน'}
+                            <button type="button" className="btn btn-submit" onClick={() => currentStep < 4 ? setCurrentStep(currentStep+1) : handleGenerateReport()}>
+                                {currentStep < 4 ? 'ต่อไป' : 'สร้างรายงาน'}
                             </button>
                         </div>
                     </>
                 )}
-            </form>
+            </div>
         </div>
     );
 };

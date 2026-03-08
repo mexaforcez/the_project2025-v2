@@ -16,7 +16,7 @@ export default function Login() {
     <div className="login-container">
       {/* ด้านซ้าย โลโก้ */}
       <div className="login-left">
-        <img src="/logo_ago.png" alt="logo" className="logo" />
+        <img src="../src/assets/logo_ago.png" alt="logo" className="logo" />
         <h1>สำนักงานอัยการสูงสุด</h1>
         <p>OFFICE OF THE ATTORNEY GENERAL</p>
       </div>

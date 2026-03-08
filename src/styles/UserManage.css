@@ -1,0 +1,48 @@
+/* UserManage.css */
+
+.manage-container {
+    padding: 24px;
+    /* ลบ max-width และ margin: 0 auto ออก */
+    width: 100%; 
+    box-sizing: border-box;
+    font-family: 'Sarabun', sans-serif;
+    background-color: #f9fafb; /* สีเดียวกับ ManageDoc */
+    min-height: 100vh;
+}
+
+.manage-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); /* ใช้เงาเดียวกับ ManageDoc */
+    margin-bottom: 24px;
+    overflow: hidden;
+    width: 100%; /* ให้ขยายเต็มพื้นที่ container */
+}
+
+/* ส่วน Grid ให้ขยายกว้างขึ้น */
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); /* ปรับให้ยืดหยุ่นตามหน้าจอ */
+    gap: 24px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1; /* ให้กินพื้นที่เต็มแถวเสมอ */
+}
+
+/* ปุ่มบันทึกให้ปรับสีส้มตามธีมเว็บ */
+.confirm-save-btn {
+    background-color: #E57200; /* สีส้มตามที่คุณต้องการ */
+    color: #fff;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.confirm-save-btn:hover {
+    background-color: #cc6600;
+}
