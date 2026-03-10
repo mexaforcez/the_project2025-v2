@@ -1,0 +1,119 @@
+/* จัดการพื้นหลังหน้าเพจให้เป็นสีเทาอ่อนแบบ Google */
+.google-style-page {
+    background-color: #f1f3f4;
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: flex-start; /* บังคับให้เริ่มจากด้านซ้าย */
+}
+
+/* คอนเทนเนอร์หลัก บังคับให้ชิดซ้าย ไม่กึ่งกลาง */
+.google-results-container {
+    width: 100%;
+    max-width: 800px; /* กำหนดความกว้างให้พอดีสายตาเหมือน Google */
+    margin-left: 20px; /* ขยับออกมาจากขอบซ้ายเล็กน้อยให้ดูสวยงาม */
+    text-align: left; /* บังคับตัวอักษรชิดซ้ายทั้งหมด */
+}
+
+/* ส่วนหัวข้อ (Header) */
+.google-header {
+    margin-bottom: 30px;
+}
+
+.google-title {
+    font-size: 24px;
+    color: #1a0dab; /* สีน้ำเงินเข้มแบบ Google */
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.google-subtitle {
+    font-size: 16px;
+    color: #4d5156; /* สีเทาเข้ม */
+}
+
+.highlight {
+    color: #E57200;
+    font-weight: bold;
+}
+
+/* สไตล์ของการ์ดแต่ละใบ (ปรับตาม image_5c02a3.png) */
+.google-result-item {
+    background-color: #ffffff;
+    margin-bottom: 20px;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border: 1px solid #dfe1e5;
+}
+
+/* บังคับสีตัวหนังสือให้เข้ม (แก้ปัญหาตัวหนังสือสีขาวที่มองไม่เห็น) */
+.result-case-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #111827 !important; /* บังคับสีดำเข้ม */
+    margin-bottom: 6px;
+}
+
+.result-meta {
+    font-size: 14px;
+    color: #70757a !important; /* สีเทาสำหรับ Meta Data */
+    margin-bottom: 10px;
+}
+
+.result-summary {
+    font-size: 15px;
+    color: #4d5156 !important; /* สีเทาเข้มสำหรับสรุปเนื้อหา */
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* ตัวหนังสือสีดำสำหรับค่าข้อมูลต่างๆ */
+.text-dark {
+    color: #111827 !important;
+}
+
+/* การจัดวางปุ่ม */
+.result-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.google-btn-gray, .google-btn-orange {
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s;
+}
+
+.google-btn-gray {
+    background-color: #f1f3f4;
+    color: #3c4043;
+    border: 1px solid #dadce0;
+}
+
+.google-btn-gray:hover {
+    background-color: #e8eaed;
+}
+
+.google-btn-orange {
+    background-color: #E57200;
+    color: #ffffff !important; /* บังคับตัวหนังสือบนปุ่มส้มเป็นสีขาวให้เด่น */
+}
+
+.google-btn-orange:hover {
+    background-color: #c25e00;
+}
+
+/* ข้อความแจ้งสถานะ */
+.google-status, .google-no-result {
+    padding: 40px;
+    background: white;
+    border-radius: 8px;
+    color: #111827;
+    text-align: left;
+    border: 1px solid #dfe1e5;
+}

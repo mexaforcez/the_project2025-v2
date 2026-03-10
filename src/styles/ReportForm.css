@@ -246,27 +246,32 @@ input[type="time"]::-webkit-calendar-picker-indicator {
    6. ส่วนกล่องข้อมูลสีเข้ม (Step 2-5)
    ============================================================ */
 .info-box {
-    background-color: white;
-    color: white;
+    background-color: white; /* พื้นหลังกล่อง */
+    color: #111827;          /* แก้จาก white เป็นสีดำเข้ม */
     padding: 1.5rem;
     border-radius: 8px;
     margin-top: 0.5rem;
+    border: 1px solid #d1d5db; /* เพิ่มเส้นขอบเล็กน้อยเพื่อให้ดูเป็นสัดส่วน */
 }
 
 .info-box .section-title {
-    color: #111827; ;
+    color: #111827; 
     margin-top: 0;
     margin-bottom: 1rem;
     font-size: 1.1rem;
+    font-weight: bold;
 }
 
 .info-box textarea {
     width: 100%;
-    background-color: whitesmoke;
-    color: whitesmoke;
-    border: 1px solid #111827;
+    background-color: #f9fafb; /* เปลี่ยนจาก whitesmoke เป็นสีเทาอ่อนมาก */
+    color: #111827;           /* แก้จาก whitesmoke เป็นสีดำเข้ม */
+    border: 1px solid #d1d5db; /* แก้จาก #111827 เป็นสีเทาเพื่อให้ดูทันสมัย */
     padding: 1rem;
-    max-width: 100%; /* กว้างเต็มกล่องสีดำ */
+    max-width: 100%;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-radius: 6px;
 }
 
 /* ============================================================

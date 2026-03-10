@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom'; // 1. เพิ่ม useNavigate เข้ามา
 import '../src/styles/Header.css'; 
 
 const Header: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState<string>('');
+  const navigate = useNavigate(); // 2. สร้าง instance ของ navigate
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
@@ -12,7 +13,11 @@ const Header: React.FC = () => {
   
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Searching for:', searchTerm);
+    // 3. ปรับ Logic การส่งค่า
+    if (searchTerm.trim()) {
+      // ส่ง user ไปที่หน้า search พร้อมแนบคำค้นหาไปที่ query string 'q'
+      navigate(`/search?q=${encodeURIComponent(searchTerm.trim())}`);
+    }
   };
 
   return (
@@ -31,16 +36,15 @@ const Header: React.FC = () => {
         </button>
       </form>
       
-      {/* ส่วนข้อมูลผู้ใช้ - ครอบด้วย Link เพื่อคลิกแล้วไปหน้าจัดการบัญชีทันที */}
+      {/* ส่วนข้อมูลผู้ใช้ */}
       <Link to="/user-manage" className="user-info-section">
         <img 
           src="https://ui-avatars.com/api/?name=Kiti+Prosecutor&background=6366f1&color=fff" 
           alt="User Avatar" 
           className="user-avatar-img"
         />
-        <div className="user-name">คุณ กิตติ อัยการ</div>
+        <div className="user-name">คุณ อัยการ กิตติ</div>
         <span className="dropdown-icon">
-          {/* เปลี่ยนเป็นไอคอนลูกศรชี้ขวา (Chevron) เพื่อสื่อความหมายว่า "ไปต่อ" */}
           <Icon icon="mdi:chevron-right" width="24" height="24" />
         </span>
       </Link>

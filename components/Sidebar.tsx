@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from '@iconify/react'; 
 import '../src/styles/Sidebar.css'; // Make sure this path is correct for your structure
 import agoLogo from '../src/assets/logo_ago.png';
+import { logout } from '../src/services/auth'; // 1. Import ฟังก์ชัน logout มาใช้
 
 interface MenuItem {
   label: string;
@@ -22,15 +23,20 @@ const Sidebar: React.FC = () => {
   const location = useLocation(); 
   //const navigate = useNavigate();
 
-  const handleLogout = () => {
-    // ลบค่าการ Login ออกจากเครื่อง
-    localStorage.removeItem("isLoggedIn");
-
-    console.log('Logging out...');
-    // In the future, you'll add navigation to '/login' here
-    //navigate('/login');
-    // กลับไปหน้า login
-    window.location.href = "/login";
+  // 2. ปรับเป็น async function
+  const handleLogout = async () => {
+    try {
+      console.log('Calling Logout API...');
+      // 3. เรียกใช้ API ของเพื่อน
+      await logout(); 
+    } catch (error) {
+      // แม้ API จะ Error (เช่น Server ดับ) เราก็ควรให้ User ออกจากระบบในเครื่องได้
+      console.error('API Logout error:', error);
+    } finally {
+      // 4. ลบค่าในเครื่องและกลับหน้า Login ไม่ว่า API จะสำเร็จหรือไม่
+      localStorage.removeItem("isLoggedIn");
+      window.location.href = "/login";
+    }
   };
 
   return (

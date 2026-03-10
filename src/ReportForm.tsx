@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import './styles/ReportForm.css';
 import Stepper from '../components/Stepper';
+import { uploadCaseJson } from '../src/services/auth'; // นำคอมเมนต์ออกเพื่อใช้ API
 
-// --- Component ย่อยสำหรับแถวกรอกข้อมูล ---
+// --- ย้าย Component ย่อยออกมาไว้นอก ReportForm เพื่อป้องกันหน้าจอเด้ง ---
+
 const PersonInputRow = ({ label, index, person, onUpdate, titleOptions, isFirst }: any) => (
     <div className="person-row">
         <div className="person-label">{isFirst ? label : ""}</div>
@@ -18,7 +20,6 @@ const PersonInputRow = ({ label, index, person, onUpdate, titleOptions, isFirst 
                     </select>
                 </div>
             </div>
-            
             <div className="form-group person-name">
                 <label style={{ display: isFirst ? 'block' : 'none' }}>ชื่อ</label>
                 <input 
@@ -28,7 +29,6 @@ const PersonInputRow = ({ label, index, person, onUpdate, titleOptions, isFirst 
                     placeholder="ชื่อ"
                 />
             </div>
-            
             <div className="form-group person-surname">
                 <label style={{ display: isFirst ? 'block' : 'none' }}>นามสกุล</label>
                 <input 
@@ -42,7 +42,6 @@ const PersonInputRow = ({ label, index, person, onUpdate, titleOptions, isFirst 
     </div>
 );
 
-// --- Content แต่ละ Step ---
 const Step1Content = ({ victims, setVictims, suspects, setSuspects, incidentDate, setIncidentDate, incidentTime, setIncidentTime, titleOptions }: any) => {
     const updatePerson = (list: any[], setList: Function, index: number, field: string, value: string) => {
         const newList = [...list];
@@ -57,7 +56,6 @@ const Step1Content = ({ victims, setVictims, suspects, setSuspects, incidentDate
 
     return (
         <div className="details-section animate-fade-in">
-            {/* ส่วนผู้เสียหาย */}
             <div className="person-container">
                 <div className="counter-header">
                     <div className="person-label">ผู้เสียหาย</div>
@@ -76,10 +74,7 @@ const Step1Content = ({ victims, setVictims, suspects, setSuspects, incidentDate
                     />
                 ))}
             </div>
-
             <hr className="divider-dashed" />
-
-            {/* ส่วนผู้ต้องหา */}
             <div className="person-container">
                 <div className="counter-header">
                     <div className="person-label">ผู้ต้องหา</div>
@@ -98,7 +93,6 @@ const Step1Content = ({ victims, setVictims, suspects, setSuspects, incidentDate
                     />
                 ))}
             </div>
-
             <div className="form-grid-three">
                 <div className="form-group">
                     <label>วันที่เกิดเหตุ</label>
@@ -113,7 +107,6 @@ const Step1Content = ({ victims, setVictims, suspects, setSuspects, incidentDate
     );
 };
 
-// Step 2-4: เพิ่ม Props เพื่อรับค่าไปเก็บใน State
 const StepContentBox = ({ title, placeholder, value, onChange }: any) => (
     <div className="details-section animate-fade-in">
         <div className="info-box">
@@ -123,17 +116,14 @@ const StepContentBox = ({ title, placeholder, value, onChange }: any) => (
     </div>
 );
 
+// --- Component หลัก ---
 const ReportForm = () => {
     const [currentStep, setCurrentStep] = useState(1);
     const [selectedCategory, setSelectedCategory] = useState('');
-    
-    // 1. ชื่อตัวแปรหลัก (Sync กับเพื่อน)
     const [casetype, setCasetype] = useState(''); 
     const [fact_summary, setFact_summary] = useState('');
     const [legal_basis, setLegal_basis] = useState('');
     const [prosecutor_opinion, setProsecutor_opinion] = useState('');
-
-    // 2. ตัวแปรช่วย (ช่วยให้กรอกง่าย แต่ตอนส่งต้องเอามาประกอบกัน)
     const [victims, setVictims] = useState([{ title: '', firstName: '', lastName: '' }]);
     const [suspects, setSuspects] = useState([{ title: '', firstName: '', lastName: '' }]);
     const [incidentDate, setIncidentDate] = useState('');
@@ -142,9 +132,7 @@ const ReportForm = () => {
     const titleOptions = ['นาย', 'นาง', 'นางสาว'];
     const steps = [{ label: 'ข้อเท็จจริง' }, { label: 'สรุปข้อเท็จจริง' }, { label: 'ข้อกฎหมาย' }, { label: 'ข้อคิดเห็น' }];
 
-    // ฟังก์ชันรวมข้อมูลเพื่อส่ง API
-    const handleGenerateReport = () => {
-        // รวมชื่อ: "นายกิตติพงษ์ ทองดี, นางสาวสมศรี มีสุข"
+    const handleGenerateReport = async () => {
         const victim_name = victims.map(v => `${v.title}${v.firstName} ${v.lastName}`).join(', ');
         const suspect_name = suspects.map(s => `${s.title}${s.firstName} ${s.lastName}`).join(', ');
         const event_date = `${incidentDate} เวลา ${incidentTime} น.`;
@@ -159,27 +147,22 @@ const ReportForm = () => {
             casetype
         };
 
-        console.log("ส่งข้อมูลก้อนนี้ไปให้เพื่อน:", finalData);
-        alert("สร้างรายงานสำเร็จ! ดูข้อมูลใน Console");
-        // ตรงนี้สามารถใส่ axios.post(url, finalData) ได้เลย
+        try {
+            await uploadCaseJson(finalData);
+            alert("บันทึกรายงานสำเร็จแล้วครับ Kiti!");
+            window.location.href = "/manage";
+        } catch (error) {
+            console.error("Error:", error);
+            alert("เกิดข้อผิดพลาดในการส่งข้อมูล");
+        }
     };
 
     const renderStepContent = () => {
         switch (currentStep) {
-            case 1: 
-                return <Step1Content 
-                    victims={victims} setVictims={setVictims} 
-                    suspects={suspects} setSuspects={setSuspects}
-                    incidentDate={incidentDate} setIncidentDate={setIncidentDate}
-                    incidentTime={incidentTime} setIncidentTime={setIncidentTime}
-                    titleOptions={titleOptions} 
-                />;
-            case 2: 
-                return <StepContentBox title="2. สรุปข้อเท็จจริง" placeholder="ระบุประเด็นหลัก..." value={fact_summary} onChange={setFact_summary} />;
-            case 3: 
-                return <StepContentBox title="3. ข้อกฎหมายที่เกี่ยวข้อง" placeholder="อ้างอิงมาตรา..." value={legal_basis} onChange={setLegal_basis} />;
-            case 4: 
-                return <StepContentBox title="4. ข้อคิดเห็นทางกฎหมาย" placeholder="สรุปความเห็นของอัยการ..." value={prosecutor_opinion} onChange={setProsecutor_opinion} />;
+            case 1: return <Step1Content victims={victims} setVictims={setVictims} suspects={suspects} setSuspects={setSuspects} incidentDate={incidentDate} setIncidentDate={setIncidentDate} incidentTime={incidentTime} setIncidentTime={setIncidentTime} titleOptions={titleOptions} />;
+            case 2: return <StepContentBox title="2. สรุปข้อเท็จจริง" placeholder="ระบุประเด็นหลัก..." value={fact_summary} onChange={setFact_summary} />;
+            case 3: return <StepContentBox title="3. ข้อกฎหมายที่เกี่ยวข้อง" placeholder="อ้างอิงมาตรา..." value={legal_basis} onChange={setLegal_basis} />;
+            case 4: return <StepContentBox title="4. ข้อคิดเห็นทางกฎหมาย" placeholder="สรุปความเห็นของอัยการ..." value={prosecutor_opinion} onChange={setProsecutor_opinion} />;
             default: return null;
         }
     };
@@ -195,7 +178,6 @@ const ReportForm = () => {
                         <option value="criminal">คดีอาญา</option>
                     </select>
                 </div>
-
                 {selectedCategory && (
                     <div className="form-group animate-fade-in select-550">
                         <label>เลือกประเภทคดี</label>
@@ -205,7 +187,6 @@ const ReportForm = () => {
                         </select>
                     </div>
                 )}
-
                 {casetype && (
                     <>
                         <Stepper currentStep={currentStep} steps={steps} />

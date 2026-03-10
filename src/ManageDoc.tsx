@@ -1,83 +1,102 @@
-//import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Icon } from '@iconify/react';
 import './styles/ManageDoc.css';
+import { getAllCases, deleteCase } from '../src/services/auth'; 
 
-interface Document {
-  id: string;
-  title: string;
-  caseId: string;
-  type: string;
-  status: 'draft' | 'pending' | 'completed';
-  lastEdit: string;
+interface CaseData {
+  id: number;
+  casetype: string;
+  doc_path: string;
 }
 
-const mockDocs: Document[] = [
-  { id: '1', title: 'คำฟ้องคดีอาญา - นายสมชาย', caseId: 'อ.123/2567', type: 'คำฟ้อง', status: 'completed', lastEdit: '2026-02-04' },
-  { id: '2', title: 'บันทึกคำให้การพยานโจทก์', caseId: 'พ.456/2566', type: 'บันทึกข้อความ', status: 'pending', lastEdit: '2026-02-05' },
-  { id: '3', title: 'ร่างหนังสือส่งตัวผู้ต้องหา', caseId: 'อ.789/2567', type: 'ร่างหนังสือ', status: 'draft', lastEdit: '2026-02-05' },
-];
-
 const ManageDoc: React.FC = () => {
-  //const [searchTerm, setSearchTerm] = useState('');
+  const [cases, setCases] = useState<CaseData[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const getStatusClass = (status: string) => {
-    switch (status) {
-      case 'completed': return 'status-completed';
-      case 'pending': return 'status-pending';
-      case 'draft': return 'status-draft';
-      default: return '';
+  useEffect(() => {
+    const fetchCases = async () => {
+      try {
+        const data = await getAllCases(); 
+        
+        // เรียงลำดับข้อมูล: เอา id มากที่สุด (คดีล่าสุด) ขึ้นก่อน
+        const sortedData = [...data].sort((a, b) => b.id - a.id);
+        
+        setCases(sortedData);
+      } catch (error) {
+        console.error("Fetch error:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchCases();
+  }, []);
+
+  // ฟังก์ชันดาวน์โหลดแบบยิงตรง เพื่อป้องกันไฟล์ Word เปิดไม่ได้
+  const handleDownload = (id: number) => {
+    const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+    const downloadUrl = `${BASE_URL}/search/download/${id}`;
+    window.open(downloadUrl, '_blank');
+  };
+
+  const handleDelete = async (id: number) => {
+    if (window.confirm(`คุณต้องการลบเคสเลขที่ ${id} ใช่หรือไม่?`)) {
+      try {
+        await deleteCase(id); 
+        setCases(cases.filter(c => c.id !== id));
+        alert("ลบข้อมูลสำเร็จ");
+      } catch (error) {
+        alert("ไม่สามารถลบข้อมูลได้");
+      }
     }
   };
 
-  const getStatusLabel = (status: string) => {
-    switch (status) {
-      case 'completed': return 'เสร็จสิ้น';
-      case 'pending': return 'รอตรวจ';
-      case 'draft': return 'ร่าง';
-      default: return status;
-    }
-  };
+  if (loading) return <div className="manage-loading">กำลังโหลดข้อมูลคดี...</div>;
 
   return (
     <div className="manage-container">
-
-      {/* ตารางรายการเอกสาร */}
-      <div className="document-list-container">
-        <table className="doc-table">
-          <thead>
-            <tr>
-              <th>ชื่อเอกสาร</th>
-              <th>เลขคดี</th>
-              <th>ประเภท</th>
-              <th>สถานะ</th>
-              <th>แก้ไขล่าสุด</th>
-              <th>จัดการ</th>
-            </tr>
-          </thead>
-          <tbody>
-            {mockDocs.map((doc) => (
-              <tr key={doc.id}>
-                <td className="doc-title">
-                  <Icon icon="material-symbols:description-outline-rounded" className="file-icon" />
-                  {doc.title}
-                </td>
-                <td>{doc.caseId}</td>
-                <td>{doc.type}</td>
-                <td>
-                  <span className={`status-badge ${getStatusClass(doc.status)}`}>
-                    {getStatusLabel(doc.status)}
-                  </span>
-                </td>
-                <td>{doc.lastEdit}</td>
-                <td className="actions">
-                  <button title="แก้ไข"><Icon icon="material-symbols:edit-square-outline" /></button>
-                  <button title="ดาวน์โหลด"><Icon icon="material-symbols:download-rounded" /></button>
-                  <button title="ลบ" className="btn-delete"><Icon icon="material-symbols:delete-outline-rounded" /></button>
-                </td>
+      <div className="manage-content-wrapper">
+        <div className="document-list-container">
+          <table className="doc-table">
+            <thead>
+              <tr>
+                <th>ชื่อเอกสาร</th>
+                <th>เลขคดี</th>
+                <th>ประเภท</th>
+                <th className="text-center">จัดการ</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {cases.map((item) => (
+                <tr key={item.id}>
+                  <td className="doc-title-cell">
+                    <Icon icon="material-symbols:description-outline-rounded" className="file-type-icon" />
+                    <span className="file-name-text">
+                      {item.doc_path ? item.doc_path.split('/').pop() : "ไม่มีชื่อไฟล์"}
+                    </span>
+                  </td>
+                  <td className="case-id-cell">{item.id}</td>
+                  <td>{item.casetype || "ไม่ระบุประเภท"}</td>
+                  <td className="actions-cell">
+                    <button 
+                      title="ดาวน์โหลด" 
+                      className="action-btn download" 
+                      onClick={() => handleDownload(item.id)}
+                    >
+                      <Icon icon="material-symbols:download-rounded" />
+                    </button>
+                    <button 
+                      title="ลบ" 
+                      className="action-btn delete" 
+                      onClick={() => handleDelete(item.id)}
+                    >
+                      <Icon icon="material-symbols:delete-outline-rounded" />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );
