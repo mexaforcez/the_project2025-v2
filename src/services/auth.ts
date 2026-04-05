@@ -121,3 +121,47 @@ export const uploadPdfForAi = async (file: File) => {
 
   return response.json(); // จะได้ข้อมูล extraction และ case_id ตามรูป
 };
+
+
+
+/**
+ * อัปเดตข้อมูลโปรไฟล์ผู้ใช้
+ */
+export const updateMyProfile = async (profileData: any) => {
+  const response = await fetch(`${BASE_URL}/user_management/update_me`, { // ตรวจสอบ Endpoint กับเพื่อนอีกทีนะครับ
+    method: 'POST', 
+    headers: {
+      'Content-Type': 'application/json',
+      'accept': 'application/json',
+      'ngrok-skip-browser-warning': '69420',
+    },
+    body: JSON.stringify(profileData),
+  });
+
+  if (!response.ok) {
+    throw new Error('อัปเดตข้อมูลล้มเหลว');
+  }
+
+  return response.json();
+};
+
+// src/services/auth.ts
+export const getMyProfile = async () => {
+  // ลองดึง token ที่เก็บไว้ตอน login (ถ้ามี)
+  const token = localStorage.getItem('token'); 
+
+  const response = await fetch(`${BASE_URL}/user_management/me`, {
+    method: 'GET',
+    headers: {
+      'accept': 'application/json',
+      'ngrok-skip-browser-warning': '69420',
+      // ถ้าเพื่อนใช้ Token ให้ปลดล็อกบรรทัดล่างนี้ครับ
+      // 'Authorization': `Bearer ${token}` 
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error('Unauthorized'); // ถ้าเข้าตรงนี้ Header จะแสดงเป็น Guest ทันที
+  }
+  return response.json();
+};

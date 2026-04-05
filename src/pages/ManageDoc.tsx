@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Icon } from '@iconify/react';
-import './styles/ManageDoc.css';
-import { getAllCases, deleteCase } from '../src/services/auth'; 
+import '../styles/ManageDoc.css';
+import { getAllCases, deleteCase } from '../services/auth'; 
 
 interface CaseData {
   id: number;

@@ -1,6 +1,6 @@
 
 import React from 'react';
-import '../src/styles/Stepper.css'; // ดึง CSS ของ Stepper เข้ามา
+import '../styles/Stepper.css'; // ดึง CSS ของ Stepper เข้ามา
 
 interface StepperProps {
     currentStep: number;

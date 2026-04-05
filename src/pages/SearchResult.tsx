@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { searchCases } from '../src/services/auth'; 
-import './styles/SearchResult.css'; 
+import { searchCases } from '../services/auth'; 
+import '../styles/SearchResult.css'; 
 
 const SearchResult: React.FC = () => {
   const location = useLocation();

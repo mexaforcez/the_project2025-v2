@@ -325,3 +325,22 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     padding-top: 1.5rem;
     border-top: 1px solid #e5e7eb;
 }
+
+/* เพิ่มเติมสไตล์สำหรับปุ่มที่ Disabled */
+.btn-submit:disabled {
+    background-color: #d1d5db !important;
+    color: #9ca3af !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.btn-submit {
+    transition: all 0.2s ease-in-out;
+}
+
+/* เอฟเฟกต์เวลาเอาเมาส์วาง (เฉพาะตอนที่กดได้) */
+.btn-submit:not(:disabled):hover {
+    background-color: #bf5f00;
+    transform: translateY(-2px);
+}

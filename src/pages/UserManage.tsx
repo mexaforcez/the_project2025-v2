@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { User, Mail, Save, Building2, Phone, CreditCard, FileText, UserCircle, Edit3, X } from 'lucide-react';
-import './styles/UserManage.css';
+import '../styles/UserManage.css';
+import { getMyProfile, updateMyProfile } from '../services/auth'; // นำเข้า updateMyProfile เพิ่ม
 
 const UserManage: React.FC = () => {
   const [profile, setProfile] = useState({
-    username: 'kiti_prosecutor',
+    username: '',
     fullName: 'กิตติ นามสมมติ',
     idCard: '1-10xx-xxxxx-xx-x',
     email: 'kiti.prosecutor@law.go.th',
@@ -15,15 +16,53 @@ const UserManage: React.FC = () => {
   });
 
   const [isEditing, setIsEditing] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        setIsLoading(true);
+        const data = await getMyProfile();
+        setProfile((prev) => ({
+          ...prev,
+          username: data.username,
+        }));
+      } catch (err) {
+        console.error("Fetch Error:", err);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchUserData();
+  }, []);
+
+  // ฟังก์ชันสำหรับบันทึกข้อมูลลง API จริง
+  const handleSave = async () => {
+    try {
+      setIsLoading(true);
+      await updateMyProfile(profile); // ยิง API อัปเดตข้อมูล
+      setIsEditing(false);
+      alert('บันทึกข้อมูลลงระบบเรียบร้อยแล้วครับ Kiti!');
+    } catch (err) {
+      alert('ไม่สามารถบันทึกได้ กรุณาลองใหม่');
+      console.error(err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setProfile((prev) => ({ ...prev, [name]: value }));
   };
 
+  if (isLoading) {
+    return <div className="manage-container"><p>กำลังประมวลผล...</p></div>;
+  }
+
   return (
     <div className="manage-container">
-      <div className="manage-content-wrapper"> {/* ห่อหุ้มเนื้อหาให้อยู่ในแนวเดียวกัน */}
+      <div className="manage-content-wrapper">
         <div className="manage-header-section">
           <h2>จัดการบัญชีผู้ใช้</h2>
           <p>แก้ไขข้อมูลส่วนตัวของคุณเพื่อให้ข้อมูลเป็นปัจจุบัน</p>
@@ -35,7 +74,6 @@ const UserManage: React.FC = () => {
               <UserCircle size={24} color="#E57200" />
               <span className="card-title">ข้อมูลโปรไฟล์ทั่วไป</span>
             </div>
-            {/* ปรับสีปุ่มให้เห็นชัดเจนขึ้น */}
             <button 
               className={`edit-toggle-btn ${isEditing ? 'active-cancel' : 'active-edit'}`} 
               onClick={() => setIsEditing(!isEditing)}
@@ -47,8 +85,8 @@ const UserManage: React.FC = () => {
           <div className="card-content">
             <div className="input-grid">
               <div className="form-group">
-                <label><User size={14} /> Username *</label>
-                <input name="username" disabled={!isEditing} value={profile.username} onChange={handleInputChange} />
+                <label><User size={14} /> Username (API) *</label>
+                <input name="username" disabled={true} value={profile.username} />
               </div>
               <div className="form-group">
                 <label><User size={14} /> ชื่อ-นามสกุล *</label>
@@ -82,7 +120,8 @@ const UserManage: React.FC = () => {
 
             {isEditing && (
               <div className="save-area">
-                <button className="confirm-save-btn" onClick={() => { setIsEditing(false); alert('บันทึกสำเร็จ'); }}>
+                {/* เปลี่ยนมาเรียก handleSave แทน alert ลอยๆ */}
+                <button className="confirm-save-btn" onClick={handleSave}>
                   <Save size={18} /> บันทึกการเปลี่ยนแปลง
                 </button>
               </div>

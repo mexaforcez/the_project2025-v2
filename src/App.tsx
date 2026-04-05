@@ -1,14 +1,14 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 
-import LoginPage from "./Login"; 
-import DashboardLayout from "./DashboardLayout";
-import HomepageContent from "./HomepageContent";
-import ReportForm from "./ReportForm"; 
-import ManageDoc from "./ManageDoc";
-import AiAssistant from './AiAssistant';
-import UserManage from './UserManage';
-import SearchResult from './SearchResult'; // 1. เพิ่ม Import หน้าค้นหา
+import LoginPage from "./pages/Login"; 
+import DashboardLayout from "./pages/DashboardLayout";
+import UserDashboard from "./pages/UserDashboard";
+import ReportForm from "./pages/ReportForm"; 
+import ManageDoc from "./pages/ManageDoc";
+// import AiAssistant from './AiAssistant';
+import UserManage from './pages/UserManage';
+import SearchResult from './pages/SearchResult'; // 1. เพิ่ม Import หน้าค้นหา
 
 const App: React.FC = () => {
   const isAuthenticated = localStorage.getItem("isLoggedIn") === "true";
@@ -26,10 +26,10 @@ const App: React.FC = () => {
           path="/*" 
           element={isAuthenticated ? <DashboardLayout /> : <Navigate to="/login" replace />}
         >
-          <Route path="home" element={<HomepageContent />} />
+          <Route path="home" element={<UserDashboard />} />
           <Route path="report-form" element={<ReportForm />} />
           <Route path="manage" element={<ManageDoc />} />
-          <Route path="aiassistant" element={<AiAssistant />} />
+          {/* <Route path="aiassistant" element={<AiAssistant />} /> */}
           <Route path="user-manage" element={<UserManage />} />
           
           {/* 2. เพิ่ม Route path="search" เพื่อรองรับ navigate('/search?q=...') จาก Header */}

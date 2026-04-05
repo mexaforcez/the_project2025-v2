@@ -2,9 +2,9 @@
 import React from 'react'; 
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from '@iconify/react'; 
-import '../src/styles/Sidebar.css'; // Make sure this path is correct for your structure
-import agoLogo from '../src/assets/logo_ago.png';
-import { logout } from '../src/services/auth'; // 1. Import ฟังก์ชัน logout มาใช้
+import '../styles/Sidebar.css'; // Make sure this path is correct for your structure
+import agoLogo from '../assets/logo_ago.png';
+import { logout } from '../services/auth'; // 1. Import ฟังก์ชัน logout มาใช้
 
 interface MenuItem {
   label: string;
@@ -14,7 +14,7 @@ interface MenuItem {
 
 const menuItems: MenuItem[] = [
   { label: 'หน้าหลัก', path: '/home', icon: 'material-symbols:home-rounded' }, 
-  { label: 'ระบบช่วยสร้างรายงาน', path: '/aiassistant', icon: 'material-symbols:edit-document-rounded' }, 
+  // { label: 'ระบบช่วยสร้างรายงาน', path: '/aiassistant', icon: 'material-symbols:edit-document-rounded' }, 
   { label: 'แบบฟอร์มรายงาน', path: '/report-form', icon: 'material-symbols:description-outline-rounded' }, 
   { label: 'จัดการเอกสาร', path: '/manage', icon: 'material-symbols:edit-document-rounded' }, 
 ];

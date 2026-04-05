@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import './styles/ReportForm.css';
+import '../styles/ReportForm.css';
 import Stepper from '../components/Stepper';
-import { uploadCaseJson } from '../src/services/auth'; // นำคอมเมนต์ออกเพื่อใช้ API
+import { uploadCaseJson } from '../services/auth';
 
-// --- ย้าย Component ย่อยออกมาไว้นอก ReportForm เพื่อป้องกันหน้าจอเด้ง ---
+// --- Sub-components (ย้ายไว้นอกเพื่อ Performance) ---
 
 const PersonInputRow = ({ label, index, person, onUpdate, titleOptions, isFirst }: any) => (
     <div className="person-row">
@@ -116,7 +116,7 @@ const StepContentBox = ({ title, placeholder, value, onChange }: any) => (
     </div>
 );
 
-// --- Component หลัก ---
+// --- Main Component ---
 const ReportForm = () => {
     const [currentStep, setCurrentStep] = useState(1);
     const [selectedCategory, setSelectedCategory] = useState('');
@@ -132,20 +132,30 @@ const ReportForm = () => {
     const titleOptions = ['นาย', 'นาง', 'นางสาว'];
     const steps = [{ label: 'ข้อเท็จจริง' }, { label: 'สรุปข้อเท็จจริง' }, { label: 'ข้อกฎหมาย' }, { label: 'ข้อคิดเห็น' }];
 
+    // --- ส่วนตรวจสอบความถูกต้อง (Validation Logic) ---
+    const isStepValid = () => {
+        switch (currentStep) {
+            case 1:
+                const victimsValid = victims.every(v => v.title && v.firstName.trim() && v.lastName.trim());
+                const suspectsValid = suspects.every(s => s.title && s.firstName.trim() && s.lastName.trim());
+                return victimsValid && suspectsValid && incidentDate && incidentTime && casetype;
+            case 2:
+                return fact_summary.trim().length >= 5; // ตัวอย่าง: ต้องกรอกอย่างน้อย 5 ตัวอักษร
+            case 3:
+                return legal_basis.trim().length >= 5;
+            case 4:
+                return prosecutor_opinion.trim().length >= 5;
+            default:
+                return false;
+        }
+    };
+
     const handleGenerateReport = async () => {
         const victim_name = victims.map(v => `${v.title}${v.firstName} ${v.lastName}`).join(', ');
         const suspect_name = suspects.map(s => `${s.title}${s.firstName} ${s.lastName}`).join(', ');
         const event_date = `${incidentDate} เวลา ${incidentTime} น.`;
 
-        const finalData = {
-            victim_name,
-            suspect_name,
-            event_date,
-            fact_summary,
-            legal_basis,
-            prosecutor_opinion,
-            casetype
-        };
+        const finalData = { victim_name, suspect_name, event_date, fact_summary, legal_basis, prosecutor_opinion, casetype };
 
         try {
             await uploadCaseJson(finalData);
@@ -195,7 +205,12 @@ const ReportForm = () => {
                             <button type="button" className="btn btn-cancel" onClick={() => currentStep > 1 ? setCurrentStep(currentStep-1) : setCasetype('')}>
                                 {currentStep > 1 ? 'ย้อนกลับ' : 'ยกเลิก'}
                             </button>
-                            <button type="button" className="btn btn-submit" onClick={() => currentStep < 4 ? setCurrentStep(currentStep+1) : handleGenerateReport()}>
+                            <button 
+                                type="button" 
+                                className="btn btn-submit" 
+                                onClick={() => currentStep < 4 ? setCurrentStep(currentStep+1) : handleGenerateReport()}
+                                disabled={!isStepValid()}
+                            >
                                 {currentStep < 4 ? 'ต่อไป' : 'สร้างรายงาน'}
                             </button>
                         </div>

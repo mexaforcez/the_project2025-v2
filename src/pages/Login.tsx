@@ -1,7 +1,7 @@
 // src/Login.tsx
 import { useState } from 'react'; // ต้องมีเพื่อเก็บค่าที่พิมพ์
-import "./login.css";
-import { login } from './services/auth'; 
+import "../styles/login.css";
+import { login } from '../services/auth'; 
 
 export default function Login() {
   const [username, setUsername] = useState("");

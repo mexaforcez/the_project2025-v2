@@ -3,7 +3,7 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
-import './styles/DashboardLayout.css'; // ต้องสร้างไฟล์ CSS นี้สำหรับ Layout
+import '../styles/DashboardLayout.css'; // ต้องสร้างไฟล์ CSS นี้สำหรับ Layout
 
 const DashboardLayout: React.FC = () => {
   return (
