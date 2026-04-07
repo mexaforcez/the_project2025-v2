@@ -4,37 +4,47 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import LoginPage from "./pages/Login"; 
 import DashboardLayout from "./pages/DashboardLayout";
 import UserDashboard from "./pages/UserDashboard";
+import AdminDashboard from "./pages/AdminDashboard"; // 1. Import AdminDashboard เพิ่ม
 import ReportForm from "./pages/ReportForm"; 
 import ManageDoc from "./pages/ManageDoc";
-// import AiAssistant from './AiAssistant';
 import UserManage from './pages/UserManage';
-import SearchResult from './pages/SearchResult'; // 1. เพิ่ม Import หน้าค้นหา
+import SearchResult from './pages/SearchResult';
 
 const App: React.FC = () => {
+  // เช็กสถานะการ Login
   const isAuthenticated = localStorage.getItem("isLoggedIn") === "true";
-
-  // --- เช็ก API URL ---
-  console.log("เช็ก API URL จาก .env:", import.meta.env.VITE_API_BASE_URL);
-  // ---------------------------------
+  
+  // 2. ดึง Role จาก localStorage มาใช้ตัดสินใจเลือกหน้า
+  const userRole = localStorage.getItem("user_role"); 
 
   return (
       <Routes>
         <Route path="/" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
 
+        {/* ตรวจสอบว่า Login หรือยัง ถ้ายังให้ดีดไปหน้า Login */}
         <Route 
           path="/*" 
           element={isAuthenticated ? <DashboardLayout /> : <Navigate to="/login" replace />}
         >
-          <Route path="home" element={<UserDashboard />} />
+          {/* 3. ปรับ Route /home ให้เลือก Render ตาม Role */}
+          <Route 
+            path="home" 
+            element={userRole === 'admin' ? <AdminDashboard /> : <UserDashboard />} 
+          />
+          
           <Route path="report-form" element={<ReportForm />} />
           <Route path="manage" element={<ManageDoc />} />
-          {/* <Route path="aiassistant" element={<AiAssistant />} /> */}
-          <Route path="user-manage" element={<UserManage />} />
           
-          {/* 2. เพิ่ม Route path="search" เพื่อรองรับ navigate('/search?q=...') จาก Header */}
+          {/* 4. กั้นสิทธิ์หน้าจัดการ User เฉพาะ Admin เท่านั้น */}
+          <Route 
+            path="user-manage" 
+            element={userRole === 'admin' ? <UserManage /> : <Navigate to="/home" replace />} 
+          />
+          
           <Route path="search" element={<SearchResult />} />
           
+          {/* ถ้าระบุ path ไม่ถูก ให้เด้งกลับหน้า home หลักของแต่ละ Role */}
           <Route path="*" element={<Navigate to="/home" replace />} />
         </Route>
       </Routes>

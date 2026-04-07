@@ -1,18 +1,21 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import '../styles/ReportForm.css';
 import Stepper from '../components/Stepper';
 import { uploadCaseJson } from '../services/auth';
 
-// --- Sub-components (ย้ายไว้นอกเพื่อ Performance) ---
+// --- Sub-components (แยกออกมาเพื่อความสะอาดของโค้ด) ---
 
-const PersonInputRow = ({ label, index, person, onUpdate, titleOptions, isFirst }: any) => (
+const PersonInputRow = React.memo(({ label, index, person, onUpdate, titleOptions, isFirst }: any) => (
     <div className="person-row">
         <div className="person-label">{isFirst ? label : ""}</div>
         <div className="person-fields">
             <div className="form-group person-title">
                 <label style={{ display: isFirst ? 'block' : 'none' }}>คำนำหน้า</label>
                 <div className="select-wrapper">
-                    <select value={person.title} onChange={(e) => onUpdate(index, 'title', e.target.value)}>
+                    <select 
+                        value={person.title} 
+                        onChange={(e) => onUpdate(index, 'title', e.target.value)}
+                    >
                         <option value="" disabled>ระบุ</option>
                         {titleOptions.map((title: string) => (
                             <option key={title} value={title}>{title}</option>
@@ -40,78 +43,18 @@ const PersonInputRow = ({ label, index, person, onUpdate, titleOptions, isFirst 
             </div>
         </div>
     </div>
-);
-
-const Step1Content = ({ victims, setVictims, suspects, setSuspects, incidentDate, setIncidentDate, incidentTime, setIncidentTime, titleOptions }: any) => {
-    const updatePerson = (list: any[], setList: Function, index: number, field: string, value: string) => {
-        const newList = [...list];
-        newList[index] = { ...newList[index], [field]: value };
-        setList(newList);
-    };
-
-    const handleAdjust = (list: any[], setList: Function, amount: number) => {
-        if (amount > 0) setList([...list, { title: '', firstName: '', lastName: '' }]);
-        else if (list.length > 1) setList(list.slice(0, -1));
-    };
-
-    return (
-        <div className="details-section animate-fade-in">
-            <div className="person-container">
-                <div className="counter-header">
-                    <div className="person-label">ผู้เสียหาย</div>
-                    <div className="counter-controls">
-                        <span className="counter-label-text">เพิ่มจำนวน</span>
-                        <div className="counter-group">
-                            <button type="button" onClick={() => handleAdjust(victims, setVictims, -1)}>-</button>
-                            <input type="text" value={victims.length} readOnly />
-                            <button type="button" onClick={() => handleAdjust(victims, setVictims, 1)}>+</button>
-                        </div>
-                    </div>
-                </div>
-                {victims.map((v: any, i: number) => (
-                    <PersonInputRow key={`v-${i}`} index={i} person={v} label="ผู้เสียหาย" isFirst={i === 0} titleOptions={titleOptions}
-                        onUpdate={(idx: any, f: any, val: any) => updatePerson(victims, setVictims, idx, f, val)}
-                    />
-                ))}
-            </div>
-            <hr className="divider-dashed" />
-            <div className="person-container">
-                <div className="counter-header">
-                    <div className="person-label">ผู้ต้องหา</div>
-                    <div className="counter-controls">
-                        <span className="counter-label-text">เพิ่มจำนวน</span>
-                        <div className="counter-group">
-                            <button type="button" onClick={() => handleAdjust(suspects, setSuspects, -1)}>-</button>
-                            <input type="text" value={suspects.length} readOnly />
-                            <button type="button" onClick={() => handleAdjust(suspects, setSuspects, 1)}>+</button>
-                        </div>
-                    </div>
-                </div>
-                {suspects.map((s: any, i: number) => (
-                    <PersonInputRow key={`s-${i}`} index={i} person={s} label="ผู้ต้องหา" isFirst={i === 0} titleOptions={titleOptions}
-                        onUpdate={(idx: any, f: any, val: any) => updatePerson(suspects, setSuspects, idx, f, val)}
-                    />
-                ))}
-            </div>
-            <div className="form-grid-three">
-                <div className="form-group">
-                    <label>วันที่เกิดเหตุ</label>
-                    <input type="date" value={incidentDate} onChange={(e) => setIncidentDate(e.target.value)} required />
-                </div>
-                <div className="form-group">
-                    <label>เวลาเกิดเหตุ</label>
-                    <input type="time" value={incidentTime} onChange={(e) => setIncidentTime(e.target.value)} required />
-                </div>
-            </div>
-        </div>
-    );
-};
+));
 
 const StepContentBox = ({ title, placeholder, value, onChange }: any) => (
     <div className="details-section animate-fade-in">
         <div className="info-box">
             <h2 className="section-title">{title}</h2>
-            <textarea rows={8} placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)}></textarea>
+            <textarea 
+                rows={8} 
+                placeholder={placeholder} 
+                value={value} 
+                onChange={(e) => onChange(e.target.value)}
+            ></textarea>
         </div>
     </div>
 );
@@ -129,24 +72,42 @@ const ReportForm = () => {
     const [incidentDate, setIncidentDate] = useState('');
     const [incidentTime, setIncidentTime] = useState('');
 
-    const titleOptions = ['นาย', 'นาง', 'นางสาว'];
-    const steps = [{ label: 'ข้อเท็จจริง' }, { label: 'สรุปข้อเท็จจริง' }, { label: 'ข้อกฎหมาย' }, { label: 'ข้อคิดเห็น' }];
+    const titleOptions = useMemo(() => ['นาย', 'นาง', 'นางสาว'], []);
+    const steps = useMemo(() => [{ label: 'ข้อเท็จจริง' }, { label: 'สรุปข้อเท็จจริง' }, { label: 'ข้อกฎหมาย' }, { label: 'ข้อคิดเห็น' }], []);
 
-    // --- ส่วนตรวจสอบความถูกต้อง (Validation Logic) ---
+    // --- Logic Handlers ---
+    const updatePerson = useCallback((type: 'victim' | 'suspect', index: number, field: string, value: string) => {
+        if (type === 'victim') {
+            const newList = [...victims];
+            newList[index] = { ...newList[index], [field]: value };
+            setVictims(newList);
+        } else {
+            const newList = [...suspects];
+            newList[index] = { ...newList[index], [field]: value };
+            setSuspects(newList);
+        }
+    }, [victims, suspects]);
+
+    const handleAdjust = useCallback((type: 'victim' | 'suspect', amount: number) => {
+        if (type === 'victim') {
+            if (amount > 0) setVictims([...victims, { title: '', firstName: '', lastName: '' }]);
+            else if (victims.length > 1) setVictims(victims.slice(0, -1));
+        } else {
+            if (amount > 0) setSuspects([...suspects, { title: '', firstName: '', lastName: '' }]);
+            else if (suspects.length > 1) setSuspects(suspects.slice(0, -1));
+        }
+    }, [victims, suspects]);
+
     const isStepValid = () => {
         switch (currentStep) {
             case 1:
                 const victimsValid = victims.every(v => v.title && v.firstName.trim() && v.lastName.trim());
                 const suspectsValid = suspects.every(s => s.title && s.firstName.trim() && s.lastName.trim());
                 return victimsValid && suspectsValid && incidentDate && incidentTime && casetype;
-            case 2:
-                return fact_summary.trim().length >= 5; // ตัวอย่าง: ต้องกรอกอย่างน้อย 5 ตัวอักษร
-            case 3:
-                return legal_basis.trim().length >= 5;
-            case 4:
-                return prosecutor_opinion.trim().length >= 5;
-            default:
-                return false;
+            case 2: return fact_summary.trim().length >= 5;
+            case 3: return legal_basis.trim().length >= 5;
+            case 4: return prosecutor_opinion.trim().length >= 5;
+            default: return false;
         }
     };
 
@@ -154,7 +115,6 @@ const ReportForm = () => {
         const victim_name = victims.map(v => `${v.title}${v.firstName} ${v.lastName}`).join(', ');
         const suspect_name = suspects.map(s => `${s.title}${s.firstName} ${s.lastName}`).join(', ');
         const event_date = `${incidentDate} เวลา ${incidentTime} น.`;
-
         const finalData = { victim_name, suspect_name, event_date, fact_summary, legal_basis, prosecutor_opinion, casetype };
 
         try {
@@ -167,9 +127,91 @@ const ReportForm = () => {
         }
     };
 
+    // --- Render Content ---
     const renderStepContent = () => {
         switch (currentStep) {
-            case 1: return <Step1Content victims={victims} setVictims={setVictims} suspects={suspects} setSuspects={setSuspects} incidentDate={incidentDate} setIncidentDate={setIncidentDate} incidentTime={incidentTime} setIncidentTime={setIncidentTime} titleOptions={titleOptions} />;
+            case 1: 
+                return (
+                    <div className="details-section animate-fade-in">
+                        {/* Section: Victims */}
+                        <div className="person-container">
+                            <div className="counter-header">
+                                <div className="person-label">ผู้เสียหาย</div>
+                                <div className="counter-controls">
+                                    <span className="counter-label-text">เพิ่มจำนวน</span>
+                                    <div className="counter-group">
+                                        <button type="button" onClick={() => handleAdjust('victim', -1)}>-</button>
+                                        <input type="text" value={victims.length} readOnly />
+                                        <button type="button" onClick={() => handleAdjust('victim', 1)}>+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            {victims.map((v, i) => (
+                                <PersonInputRow 
+                                    key={`v-${i}`} 
+                                    index={i} 
+                                    person={v} 
+                                    label="ผู้เสียหาย" 
+                                    isFirst={i === 0} 
+                                    titleOptions={titleOptions}
+                                    onUpdate={(idx: number, f: string, val: string) => updatePerson('victim', idx, f, val)}
+                                />
+                            ))}
+                        </div>
+
+                        <hr className="divider-dashed" />
+
+                        {/* Section: Suspects */}
+                        <div className="person-container">
+                            <div className="counter-header">
+                                <div className="person-label">ผู้ต้องหา</div>
+                                <div className="counter-controls">
+                                    <span className="counter-label-text">เพิ่มจำนวน</span>
+                                    <div className="counter-group">
+                                        <button type="button" onClick={() => handleAdjust('suspect', -1)}>-</button>
+                                        <input type="text" value={suspects.length} readOnly />
+                                        <button type="button" onClick={() => handleAdjust('suspect', 1)}>+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            {suspects.map((s, i) => (
+                                <PersonInputRow 
+                                    key={`s-${i}`} 
+                                    index={i} 
+                                    person={s} 
+                                    label="ผู้ต้องหา" 
+                                    isFirst={i === 0} 
+                                    titleOptions={titleOptions}
+                                    onUpdate={(idx: number, f: string, val: string) => updatePerson('suspect', idx, f, val)}
+                                />
+                            ))}
+                        </div>
+
+                        {/* Date & Time Section */}
+                        <div className="form-grid-three">
+                            <div className="form-group">
+                                <label htmlFor="incident-date">วันที่เกิดเหตุ</label>
+                                <input 
+                                    id="incident-date"
+                                    type="date" 
+                                    value={incidentDate} 
+                                    onChange={(e) => setIncidentDate(e.target.value)} 
+                                    required 
+                                />
+                            </div>
+                            <div className="form-group">
+                                <label htmlFor="incident-time">เวลาเกิดเหตุ</label>
+                                <input 
+                                    id="incident-time"
+                                    type="time" 
+                                    value={incidentTime} 
+                                    onChange={(e) => setIncidentTime(e.target.value)} 
+                                    required 
+                                />
+                            </div>
+                        </div>
+                    </div>
+                );
             case 2: return <StepContentBox title="2. สรุปข้อเท็จจริง" placeholder="ระบุประเด็นหลัก..." value={fact_summary} onChange={setFact_summary} />;
             case 3: return <StepContentBox title="3. ข้อกฎหมายที่เกี่ยวข้อง" placeholder="อ้างอิงมาตรา..." value={legal_basis} onChange={setLegal_basis} />;
             case 4: return <StepContentBox title="4. ข้อคิดเห็นทางกฎหมาย" placeholder="สรุปความเห็นของอัยการ..." value={prosecutor_opinion} onChange={setProsecutor_opinion} />;

@@ -36,7 +36,6 @@
     font-size: 0.875rem;
 }
 
-/* ช่องกรอกข้อมูลทั่วไป (ความกว้างสูงสุด 550px) */
 .form-group select,
 .form-group input[type="text"],
 .form-group input[type="date"],
@@ -52,9 +51,9 @@
     font-family: inherit;
     color: #111827;
     transition: border-color 0.2s, box-shadow 0.2s;
+    position: relative;
 }
 
-/* เอฟเฟกต์ตอนคลิกเลือกช่อง (Focus) */
 .form-group select:focus,
 .form-group input:focus,
 .form-group textarea:focus {
@@ -63,7 +62,6 @@
     box-shadow: 0 0 0 2px rgba(229, 114, 0, 0.2);
 }
 
-/* สไตล์ลูกศรของช่อง Dropdown */
 .form-group select {
     -webkit-appearance: none;
     -moz-appearance: none;
@@ -77,7 +75,7 @@
 }
 
 /* ============================================================
-   3. ส่วนควบคุมจำนวน (Counter - เพิ่ม/ลด ผู้เสียหาย-ผู้ต้องหา)
+   3. ส่วนควบคุมจำนวน (Counter)
    ============================================================ */
 .counter-header {
     display: flex;
@@ -98,7 +96,6 @@
     font-weight: 500;
 }
 
-/* กล่องปุ่ม + และ - */
 .counter-group {
     display: flex;
     align-items: center;
@@ -127,25 +124,21 @@
     background-color: #f3f4f6;
 }
 
-/* ช่องตัวเลขตรงกลางระหว่างปุ่ม + - */
 .counter-group input {
     width: 35px !important;
     height: 100% !important;
     border-radius: 0 !important;
-    border-top: none !important;
-    border-bottom: none !important;
+    border: none !important;
     border-left: 1px solid #d1d5db !important;
     border-right: 1px solid #d1d5db !important;
     text-align: center;
     padding: 0 !important;
     font-weight: bold;
-    max-width: none !important;
 }
 
 /* ============================================================
-   4. ส่วนข้อมูลบุคคล (Person Input - ชื่อ/นามสกุล)
+   4. ส่วนข้อมูลบุคคล (Person Input)
    ============================================================ */
-/* แถวข้อมูลบุคคล (แบ่งเป็น Label 80px และช่องกรอก 1fr) */
 .person-row {
     display: grid;
     grid-template-columns: 60px 1fr;
@@ -158,23 +151,13 @@
     font-weight: 600;
     color: #374151;
     font-size: 0.875rem;
-    padding-top: 10px; /* ให้ตรงกับแนว input */
+    padding-top: 10px;
 }
 
-/* การแบ่งคอลัมน์ภายในช่องกรอก (คำนำหน้า : ชื่อ : นามสกุล) */
 .person-fields {
     display: grid;
     grid-template-columns: 1.5fr 3fr 3fr; 
     gap: 1rem;
-}
-
-.person-fields .form-group label {
-    /* ปกติจะซ่อนไว้ จะแสดงแค่ในแถวแรกผ่าน React inline style */
-    display: none; 
-}
-
-.person-title select {
-    text-align: center;
 }
 
 .divider-dashed {
@@ -184,40 +167,32 @@
 }
 
 /* ============================================================
-   5. ส่วนวัน เวลา และสถานที่ (ปรับปรุงใหม่พร้อม Date Picker)
+   5. ส่วนวัน และ เวลา (ปรับปรุงให้กดง่ายและเห็นไอคอน)
    ============================================================ */
-
-/* ตั้งค่า Grid 3 คอลัมน์ตามรูปตัวอย่าง */
 .form-grid-three {
     display: grid;
     grid-template-columns: 2fr 1fr 3fr; 
     gap: 1.5rem;
 }
 
-/* คอนเทนเนอร์หุ้ม input และ icon */
 .input-with-icon {
     position: relative;
-    width: 100%;
+    max-width: 550px;
 }
 
-/* ปรับช่อง Input ให้เว้นที่ด้านขวาสำหรับไอคอน */
-.input-with-icon input {
-    padding-right: 2.8rem !important; 
-    cursor: pointer; /* เปลี่ยนเมาส์เป็นรูปมือเพื่อให้รู้ว่าคลิกเลือกได้ */
-}
-
-/* สไตล์ไอคอนปฏิทินและนาฬิกา */
+/* ไอคอนปฏิทิน/นาฬิกา */
 .input-icon {
     position: absolute;
     right: 12px;
     top: 50%;
     transform: translateY(-50%);
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     background-repeat: no-repeat;
     background-size: contain;
-    pointer-events: none; /* ให้คลิกทะลุไปโดน input ด้านล่างได้ */
-    opacity: 0.8;
+    pointer-events: none; /* ให้คลิกทะลุไปโดนปุ่มปฏิทินข้างหลังได้ */
+    z-index: 1;
+    opacity: 0.6;
 }
 
 .calendar-icon {
@@ -228,7 +203,7 @@
     background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" fill="%234B5563" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>');
 }
 
-/* หัวใจสำคัญ: ซ่อนไอคอนเดิมของเบราว์เซอร์ แต่ขยายพื้นที่ให้เต็มช่องเพื่อให้คลิกตรงไหนปฏิทินก็เด้ง */
+/* หัวใจสำคัญ: ทำให้กดได้ทั้งช่อง โดยไม่ไปเบียดช่องอื่น */
 input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="time"]::-webkit-calendar-picker-indicator {
     position: absolute;
@@ -239,24 +214,24 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     margin: 0;
     padding: 0;
     cursor: pointer;
-    opacity: 0; /* ซ่อนไอคอนลูกศรเดิม */
+    opacity: 0; /* ซ่อนตัวกดดั้งเดิม แต่พื้นที่คลิกยังอยู่เต็มช่อง */
+    z-index: 2; /* ให้อยู่เหนือไอคอนและ input เพื่อให้กดตรงไหนก็ได้ */
 }
 
 /* ============================================================
-   6. ส่วนกล่องข้อมูลสีเข้ม (Step 2-5)
+   6. ส่วนกล่องข้อมูลสีเข้ม (Step 2-4)
    ============================================================ */
 .info-box {
-    background-color: white; /* พื้นหลังกล่อง */
-    color: #111827;          /* แก้จาก white เป็นสีดำเข้ม */
+    background-color: white;
+    color: #111827;
     padding: 1.5rem;
     border-radius: 8px;
     margin-top: 0.5rem;
-    border: 1px solid #d1d5db; /* เพิ่มเส้นขอบเล็กน้อยเพื่อให้ดูเป็นสัดส่วน */
+    border: 1px solid #d1d5db;
 }
 
 .info-box .section-title {
     color: #111827; 
-    margin-top: 0;
     margin-bottom: 1rem;
     font-size: 1.1rem;
     font-weight: bold;
@@ -264,13 +239,12 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 .info-box textarea {
     width: 100%;
-    background-color: #f9fafb; /* เปลี่ยนจาก whitesmoke เป็นสีเทาอ่อนมาก */
-    color: #111827;           /* แก้จาก whitesmoke เป็นสีดำเข้ม */
-    border: 1px solid #d1d5db; /* แก้จาก #111827 เป็นสีเทาเพื่อให้ดูทันสมัย */
+    background-color: #f9fafb;
+    color: #111827;
+    border: 1px solid #d1d5db;
     padding: 1rem;
     max-width: 100%;
     font-size: 1rem;
-    line-height: 1.5;
     border-radius: 6px;
 }
 
@@ -293,7 +267,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s;
 }
 
 .btn-cancel {
@@ -304,10 +277,21 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .btn-submit {
     background-color: #E57200;
     color: white;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-submit:not(:disabled):hover {
+    background-color: #bf5f00;
+    transform: translateY(-2px);
+}
+
+.btn-submit:disabled {
+    background-color: #d1d5db;
+    cursor: not-allowed;
 }
 
 /* ============================================================
-   8. แอนิเมชันและสไตล์เสริม
+   8. แอนิเมชัน
    ============================================================ */
 .animate-fade-in {
     animation: fadeIn 0.4s ease-out forwards;
@@ -324,23 +308,4 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     gap: 1.75rem;
     padding-top: 1.5rem;
     border-top: 1px solid #e5e7eb;
-}
-
-/* เพิ่มเติมสไตล์สำหรับปุ่มที่ Disabled */
-.btn-submit:disabled {
-    background-color: #d1d5db !important;
-    color: #9ca3af !important;
-    cursor: not-allowed !important;
-    transform: none !important;
-    box-shadow: none !important;
-}
-
-.btn-submit {
-    transition: all 0.2s ease-in-out;
-}
-
-/* เอฟเฟกต์เวลาเอาเมาส์วาง (เฉพาะตอนที่กดได้) */
-.btn-submit:not(:disabled):hover {
-    background-color: #bf5f00;
-    transform: translateY(-2px);
 }

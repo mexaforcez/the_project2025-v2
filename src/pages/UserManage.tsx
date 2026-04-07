@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { User, Mail, Save, Building2, Phone, CreditCard, FileText, UserCircle, Edit3, X } from 'lucide-react';
 import '../styles/UserManage.css';
-import { getMyProfile, updateMyProfile } from '../services/auth'; // นำเข้า updateMyProfile เพิ่ม
+//import { getMyProfile, updateMyProfile } from '../services/auth'; // นำเข้า updateMyProfile เพิ่ม
 
 const UserManage: React.FC = () => {
   const [profile, setProfile] = useState({
