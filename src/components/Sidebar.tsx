@@ -1,6 +1,6 @@
 // src/components/Sidebar.tsx
 import React from 'react'; 
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Icon } from '@iconify/react'; 
 import '../styles/Sidebar.css'; // Make sure this path is correct for your structure
 import agoLogo from '../assets/logo_ago.png';

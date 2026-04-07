@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Icon } from '@iconify/react';
 import '../styles/ManageDoc.css';
-import { getAllCases, deleteCase } from '../services/auth'; 
+import { getAllCases, deleteCase, downloadCaseFile } from '../services/auth';
 
 interface CaseData {
   id: number;
@@ -31,11 +31,13 @@ const ManageDoc: React.FC = () => {
     fetchCases();
   }, []);
 
-  // ฟังก์ชันดาวน์โหลดแบบยิงตรง เพื่อป้องกันไฟล์ Word เปิดไม่ได้
-  const handleDownload = (id: number) => {
-    const BASE_URL = import.meta.env.VITE_API_BASE_URL;
-    const downloadUrl = `${BASE_URL}/search/download/${id}`;
-    window.open(downloadUrl, '_blank');
+  const handleDownload = async (id: number) => {
+    try {
+      await downloadCaseFile(id);
+    } catch (e) {
+      console.error(e);
+      alert("ดาวน์โหลดไม่สำเร็จ");
+    }
   };
 
   const handleDelete = async (id: number) => {

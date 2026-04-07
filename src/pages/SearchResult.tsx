@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { searchCases } from '../services/auth'; 
+import { searchCases, downloadCaseFile } from '../services/auth';
 import '../styles/SearchResult.css'; 
 
 const SearchResult: React.FC = () => {
@@ -28,14 +28,13 @@ const SearchResult: React.FC = () => {
     fetchData();
   }, [keyword]);
 
-  // แก้ไข: ฟังก์ชันดาวน์โหลดโดยตรงผ่าน URL
-  const handleDirectDownload = (caseId: string) => {
-    const BASE_URL = import.meta.env.VITE_API_BASE_URL;
-    // สร้าง URL ตรงไปที่ API
-    const downloadUrl = `${BASE_URL}/search/download/${caseId}`;
-    
-    // สั่งเปิด Tab ใหม่เพื่อให้ Browser จัดการดาวน์โหลดไฟล์ Word ให้เอง
-    window.open(downloadUrl, '_blank');
+  const handleDirectDownload = async (caseId: string) => {
+    try {
+      await downloadCaseFile(caseId);
+    } catch (e) {
+      console.error(e);
+      alert("ดาวน์โหลดไม่สำเร็จ หรือยังไม่ได้ล็อกอิน");
+    }
   };
 
   return (

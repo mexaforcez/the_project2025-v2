@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import '../styles/AdminDashboard.css';
+import { getAdminDashboard } from '../services/auth';
 
 interface ActivityLog {
   id: string;
@@ -19,19 +20,13 @@ const AdminDashboard: React.FC = () => {
     const fetchAdminData = async () => {
       try {
         setLoading(true);
-        // สมมติค่าตัวเลขไปก่อนเพื่อให้เห็นผลลัพธ์
-        setDocCount(150); 
-        setUserCount(45); 
-
-        const mockLogs: ActivityLog[] = [
-          { id: '1', user: 'Admin สมชาย', action: 'ลบเอกสาร', target: '#ORD-001', timestamp: '2024-03-21 14:30' },
-          { id: '2', user: 'User วิภา', action: 'ดาวน์โหลด', target: '#DOC-992', timestamp: '2024-03-21 13:15' },
-          { id: '3', user: 'User มานะ', action: 'แก้ไขข้อมูล', target: '#CASE-442', timestamp: '2024-03-21 10:05' },
-        ];
-        setLogs(mockLogs);
-
+        const d = await getAdminDashboard();
+        setDocCount(d.documents.total);
+        setUserCount(d.users.total);
+        setLogs([]);
       } catch (error) {
         console.error("Error fetching admin data:", error);
+        setLogs([]);
       } finally {
         setLoading(false);
       }
@@ -74,6 +69,12 @@ const AdminDashboard: React.FC = () => {
             <tbody>
               {loading ? (
                 <tr><td colSpan={4} style={{ textAlign: 'center' }}>กำลังโหลดข้อมูล Log...</td></tr>
+              ) : logs.length === 0 ? (
+                <tr>
+                  <td colSpan={4} style={{ textAlign: 'center' }}>
+                    ยังไม่มี feed กิจกรรมจาก API — แสดงเฉพาะจำนวนเอกสารและผู้ใช้จากเซิร์ฟเวอร์
+                  </td>
+                </tr>
               ) : (
                 logs.map((log) => (
                   <tr key={log.id}>

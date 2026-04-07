@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './styles/AiAssistant.css';
-import { uploadPdfForAi } from '../src/services/auth'; // Import ฟังก์ชันที่เพิ่มใหม่
+import { downloadCaseFile, uploadPdfForAi } from './services/auth';
 
 const AiAssistant: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -43,10 +43,13 @@ const AiAssistant: React.FC = () => {
   };
 
   // ฟังก์ชันดาวน์โหลดไฟล์ Word ที่ AI สร้าง
-  const downloadDraft = () => {
-    if (extraction?.case_id) {
-      const url = `${import.meta.env.VITE_API_BASE_URL}/search/download/${extraction.case_id}`;
-      window.open(url, '_blank');
+  const downloadDraft = async () => {
+    if (!extraction?.case_id) return;
+    try {
+      await downloadCaseFile(extraction.case_id);
+    } catch (e) {
+      console.error(e);
+      alert("ดาวน์โหลดไม่สำเร็จ");
     }
   };
 

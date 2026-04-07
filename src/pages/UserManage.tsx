@@ -1,19 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { User, Mail, Save, Building2, Phone, CreditCard, FileText, UserCircle, Edit3, X } from 'lucide-react';
 import '../styles/UserManage.css';
-//import { getMyProfile, updateMyProfile } from '../services/auth'; // นำเข้า updateMyProfile เพิ่ม
+import {
+  getMyProfile,
+  updateMyProfile,
+  loadLocalProfileExtra,
+} from '../services/auth';
+
+const defaultProfile = {
+  username: '',
+  fullName: 'กิตติ นามสมมติ',
+  idCard: '1-10xx-xxxxx-xx-x',
+  email: 'kiti.prosecutor@law.go.th',
+  phone: '081-xxx-xxxx',
+  role: 'อัยการจังหวัด',
+  department: 'สำนักงานอัยการสูงสุด',
+  notes: 'โปรเจกต์วิทยานิพนธ์ ระบบจัดการเอกสารอัยการ 2026',
+};
 
 const UserManage: React.FC = () => {
-  const [profile, setProfile] = useState({
-    username: '',
-    fullName: 'กิตติ นามสมมติ',
-    idCard: '1-10xx-xxxxx-xx-x',
-    email: 'kiti.prosecutor@law.go.th',
-    phone: '081-xxx-xxxx',
-    role: 'อัยการจังหวัด',
-    department: 'สำนักงานอัยการสูงสุด',
-    notes: 'โปรเจกต์วิทยานิพนธ์ ระบบจัดการเอกสารอัยการ 2026',
-  });
+  const [profile, setProfile] = useState(defaultProfile);
 
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -23,8 +29,10 @@ const UserManage: React.FC = () => {
       try {
         setIsLoading(true);
         const data = await getMyProfile();
+        const extra = loadLocalProfileExtra();
         setProfile((prev) => ({
           ...prev,
+          ...extra,
           username: data.username,
         }));
       } catch (err) {
@@ -40,9 +48,19 @@ const UserManage: React.FC = () => {
   const handleSave = async () => {
     try {
       setIsLoading(true);
-      await updateMyProfile(profile); // ยิง API อัปเดตข้อมูล
+      await updateMyProfile({
+        fullName: profile.fullName,
+        idCard: profile.idCard,
+        email: profile.email,
+        phone: profile.phone,
+        role: profile.role,
+        department: profile.department,
+        notes: profile.notes,
+      });
       setIsEditing(false);
-      alert('บันทึกข้อมูลลงระบบเรียบร้อยแล้วครับ Kiti!');
+      alert(
+        'บันทึกข้อมูลในบราว์เซอร์นี้แล้ว (username มาจากเซิร์ฟเวอร์ — ฟิลด์อื่นยังไม่ซิงก์กับ API)'
+      );
     } catch (err) {
       alert('ไม่สามารถบันทึกได้ กรุณาลองใหม่');
       console.error(err);

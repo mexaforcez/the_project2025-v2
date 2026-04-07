@@ -112,10 +112,27 @@ const ReportForm = () => {
     };
 
     const handleGenerateReport = async () => {
-        const victim_name = victims.map(v => `${v.title}${v.firstName} ${v.lastName}`).join(', ');
-        const suspect_name = suspects.map(s => `${s.title}${s.firstName} ${s.lastName}`).join(', ');
+        const line = (p: { title: string; firstName: string; lastName: string }) =>
+            `${p.title}${p.firstName} ${p.lastName}`.trim();
+        const victim_name = victims.map(line).join(', ');
+        const suspect_name = suspects.map(line).join(', ');
+        const victim_list = victims.map(line).join('\n');
+        const suspect_list = suspects.map(line).join('\n');
         const event_date = `${incidentDate} เวลา ${incidentTime} น.`;
-        const finalData = { victim_name, suspect_name, event_date, fact_summary, legal_basis, prosecutor_opinion, casetype };
+        const caseCategoryLabel =
+            selectedCategory === 'criminal' ? 'คดีอาญา' : selectedCategory || null;
+        const finalData = {
+            victim_name,
+            suspect_name,
+            victim_list,
+            suspect_list,
+            event_date,
+            fact_summary,
+            legal_basis,
+            prosecutor_opinion,
+            casetype,
+            case_category: caseCategoryLabel,
+        };
 
         try {
             await uploadCaseJson(finalData);
