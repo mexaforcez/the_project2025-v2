@@ -103,7 +103,7 @@ const UserManage: React.FC = () => {
           <div className="card-content">
             <div className="input-grid">
               <div className="form-group">
-                <label><User size={14} /> Username (API) *</label>
+                <label><User size={14} /> Username *</label>
                 <input name="username" disabled={true} value={profile.username} />
               </div>
               <div className="form-group">

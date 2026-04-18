@@ -1,72 +1,107 @@
-/* 1. หัวข้อหลัก Dashboard เป็นสีส้ม */
+/* src/styles/AdminDashboard.css */
+
+/* 1. หัวข้อหลัก Dashboard - ปรับให้สีเข้มและเด่นชัด */
 .dashboard-title {
-    color: #e67e22 !important; 
-    margin-bottom: 20px;
+    color: #111827 !important; /* สีดำเข้ม */
+    margin-bottom: 24px;
     font-size: 2rem;
+    font-weight: 800; /* เพิ่มความหนา */
+    letter-spacing: -0.025em;
 }
 
 /* 2. ปรับการจัดวางการ์ดเป็น 2 คอลัมน์ */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    margin-bottom: 30px;
+    gap: 24px;
+    margin-bottom: 32px;
 }
 
 .stat-card {
     background: #fff;
     padding: 24px;
     border-radius: 12px;
-    border: 1px solid #e0e0e0;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
 }
 
-/* 3. แก้ไขจุดที่สีกลืน: หัวข้อภายในการ์ด (แถบสีน้ำเงิน) */
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+/* 3. เปลี่ยนจากสีฟ้าเป็นสีส้ม (#E57200) ตามโทนของเว็บ */
 .stat-card h3 {
-    background-color: #3366cc; /* สีพื้นหลังน้ำเงิน */
-    color: #ffffff !important;  /* บังคับตัวอักษรเป็นสีขาว */
-    padding: 5px 12px;
+    background-color: #E57200; /* เปลี่ยนจากสีน้ำเงินเป็นสีส้ม */
+    color: #ffffff !important;
+    padding: 6px 14px;
     display: inline-block;
-    font-size: 1rem;
-    margin-bottom: 15px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    border-radius: 6px;
 }
 
 .stat-number {
     font-size: 3.5rem;
-    font-weight: bold;
-    color: #3366cc;
+    font-weight: 800;
+    color: #1e293b; /* สีตัวเลขให้เข้มชัดเจน */
+    margin: 10px 0;
 }
 
-.stat-number span {
-    font-size: 1.2rem;
-    color: #5f6368;
-    margin-left: 8px;
+.stat-card span {
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 500;
 }
 
-/* 4. หัวข้อตารางกิจกรรมล่าสุด (แถบสีน้ำเงิน) */
+/* 4. ส่วนตารางกิจกรรมล่าสุด */
 .management-section h2 {
-    background-color: #3366cc;
-    color: #ffffff !important; /* บังคับตัวอักษรเป็นสีขาว */
-    padding: 5px 12px;
-    display: inline-block;
-    font-size: 1.2rem;
+    color: #1e293b;
+    font-size: 1.25rem;
     margin-bottom: 20px;
+    font-weight: 700;
 }
 
-/* 5. สไตล์ตาราง */
+.docs-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
 .docs-table th {
-    background-color: #3366cc;
-    color: #ffffff !important; /* บังคับหัวตารางเป็นสีขาว */
-    padding: 12px;
+    background-color: #f8fafc;
+    padding: 14px 16px;
     text-align: left;
+    color: #334155;
+    font-weight: 700;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.docs-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #475569;
+}
+
+/* ปรับแต่ง Log Action */
+.log-action {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #fff7ed; /* ส้มอ่อนมากๆ สำหรับพื้นหลัง badge */
+    color: #c2410c; /* ส้มเข้มสำหรับตัวอักษร */
 }
 
 .log-action.danger {
-    color: #d93025;
-    font-weight: bold;
+    background: #fef2f2;
+    color: #dc2626;
 }
 
 .log-time {
-    color: #80868b;
-    font-size: 0.9rem;
+    color: #94a3b8;
+    font-size: 0.85rem;
 }

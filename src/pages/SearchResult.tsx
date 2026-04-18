@@ -1,3 +1,4 @@
+// src/pages/SearchResult.tsx
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { searchCases, downloadCaseFile } from '../services/auth';
@@ -55,28 +56,36 @@ const SearchResult: React.FC = () => {
               results.map((item, index) => (
                 <div key={item.id || index} className="google-result-item">
                   <div className="result-content-left">
-                    <h3 className="result-case-title">{item.casetype || "ไม่ระบุประเภทคดี"}</h3>
+                    <div className="result-header-row">
+                      <h3 className="result-case-title">{item.casetype || "ไม่ระบุประเภทคดี"}</h3>
+                      
+                      {/* 1. แสดงเปอร์เซ็นต์ความคล้ายคลึง */}
+                      {item.similarity_percent && (
+                        <div className="similarity-badge" title="คะแนนความคล้ายคลึงกับคำค้นหา">
+                          ตรงกับคำค้นหา {item.similarity_percent.toFixed(2)}%
+                        </div>
+                      )}
+                    </div>
                     
                     <p className="result-meta">
                       เลขที่เอกสาร: <span className="text-bold-dark">#{item.id}</span> | 
-                      วันที่เกิดเหตุ: <span className="text-bold-dark">{item.event_date || "ไม่ระบุวันที่"}</span>
+                      {/* วันที่เกิดเหตุ: <span className="text-bold-dark">{item.event_date || "ไม่ระบุวันที่"}</span> */}
                     </p>
+
+                    {/* 2. แสดงพรีวิวเนื้อหาคร่าวๆ */}
+                    {item.embedding_source_text && (
+                      <div className="result-preview-box">
+                        <p className="preview-label">เนื้อหาที่เกี่ยวข้อง:</p>
+                        <p className="preview-text">
+                          {item.embedding_source_text.length > 200 
+                            ? `${item.embedding_source_text.substring(0, 200)}...` 
+                            : item.embedding_source_text}
+                        </p>
+                      </div>
+                    )}
                     
                     <div className="result-actions">
-                      <button 
-                        className="google-btn-gray"
-                        onClick={() => {
-                          if (item.doc_path) {
-                            window.open(item.doc_path, '_blank');
-                          } else {
-                            alert("ไม่พบตำแหน่งไฟล์เอกสาร");
-                          }
-                        }}
-                      >
-                        ดูรายละเอียด
-                      </button>
 
-                      {/* แก้ไข: เรียกฟังก์ชันดาวน์โหลดโดยตรง */}
                       <button 
                         className="google-btn-orange"
                         onClick={() => handleDirectDownload(item.id)}

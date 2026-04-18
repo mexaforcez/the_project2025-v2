@@ -62,7 +62,7 @@ const ManageDoc: React.FC = () => {
             <thead>
               <tr>
                 <th>ชื่อเอกสาร</th>
-                <th>เลขคดี</th>
+                <th>เลขที่เอกสาร</th>
                 <th>ประเภท</th>
                 <th className="text-center">จัดการ</th>
               </tr>

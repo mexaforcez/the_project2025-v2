@@ -1,0 +1,233 @@
+/* src/styles/UserManagement.css */
+
+.user-management-container {
+    padding: 32px;
+    background-color: #f1f5f9; /* สีเทาอ่อนเพื่อให้ Card สีขาวลอยเด่น */
+    min-height: 100vh;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px; /* เพิ่มระยะห่างจากหัวข้อไปยังตาราง */
+}
+
+.page-header h2 {
+    color: #111827;
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* ปรับปุ่มเพิ่มผู้ใช้เป็นสีส้ม OAG */
+.btn-add {
+    background-color: #E57200;
+    color: #ffffff !important;
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px -1px rgba(229, 114, 0, 0.2);
+}
+
+.btn-add:hover {
+    background-color: #c25e00;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px -1px rgba(229, 114, 0, 0.3);
+}
+
+/* คอนเทนเนอร์ของตารางให้ดูสมดุล */
+.table-wrapper {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+    overflow: hidden; /* เพื่อให้มุมโค้งแสดงผลได้ถูกต้อง */
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* ส่วนหัวตาราง */
+.user-table th {
+    background-color: #f8fafc;
+    padding: 16px 20px;
+    color: #475569;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+/* แถวข้อมูล */
+.user-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+.user-table tr:last-child td {
+    border-bottom: none;
+}
+
+.user-table tr:hover {
+    background-color: #f8fafc;
+}
+
+/* จัดการตัวอักษร Username ให้เด่น */
+.text-bold-dark {
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Badge และสถานะ */
+.badge {
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-block;
+    text-transform: capitalize;
+}
+
+.role-admin { background: #fee2e2; color: #991b1b; } /* โทนแดง-ชมพู */
+.role-user { background: #dcfce7; color: #166534; }  /* โทนเขียว */
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.status-dot.active { background-color: #10b981; }
+.status-dot.inactive { background-color: #94a3b8; }
+
+/* ปุ่มจัดการ (Actions) */
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #64748b;
+}
+
+.btn-icon.edit:hover {
+    color: #E57200;
+    border-color: #E57200;
+    background-color: #fff7ed;
+}
+
+.btn-icon.delete:hover {
+    color: #dc2626;
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+/* ============================================================
+   Modal (Popup) Styles 
+   ============================================================ */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* พื้นหลังมืด */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(2px); /* ทำพื้นหลังเบลอเล็กน้อย */
+}
+
+.modal-content {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 450px; /* ขนาดกำลังดีสำหรับฟอร์ม Login/Register */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    position: relative;
+    animation: modalAppear 0.3s ease-out;
+}
+
+@keyframes modalAppear {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 1rem;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #111827;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #9ca3af;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* ปุ่มใน Modal */
+.btn-primary {
+    background-color: #E57200;
+    color: white;
+    padding: 0.625rem 1.25rem;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background-color: #f3f4f6;
+    color: #4b5563;
+    padding: 0.625rem 1.25rem;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}

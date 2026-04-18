@@ -39,7 +39,7 @@ const AdminDashboard: React.FC = () => {
     <div className="admin-dashboard-container">
       <header className="dashboard-header">
         {/* แก้ไข: เพิ่ม className เพื่อให้ CSS ทำงาน และเปลี่ยนชื่อตามรูป */}
-        <h1 className="dashboard-title">Admin Dashboard</h1>
+        <h1 className="dashboard-title">Dashboard</h1>
       </header>
 
       {/* แก้ไข: ส่วนแสดงสถิติเหลือแค่ 2 อัน และใช้ Grid 2 คอลัมน์จาก CSS */}
@@ -54,7 +54,7 @@ const AdminDashboard: React.FC = () => {
         </div>
       </section>
 
-      <section className="management-section">
+      {/* <section className="management-section">
         <h2>กิจกรรมล่าสุดในระบบ</h2>
         <div className="table-responsive">
           <table className="docs-table logs-variant">
@@ -92,7 +92,7 @@ const AdminDashboard: React.FC = () => {
             </tbody>
           </table>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 };

@@ -51,7 +51,6 @@
     font-family: inherit;
     color: #111827;
     transition: border-color 0.2s, box-shadow 0.2s;
-    position: relative;
 }
 
 .form-group select:focus,
@@ -62,86 +61,12 @@
     box-shadow: 0 0 0 2px rgba(229, 114, 0, 0.2);
 }
 
-.form-group select {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    padding-right: 2.5rem;
-    background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg>');
-    background-repeat: no-repeat;
-    background-position: right 0.75rem center;
-    background-size: 1.25em;
-    cursor: pointer;
-}
-
 /* ============================================================
-   3. ส่วนควบคุมจำนวน (Counter)
-   ============================================================ */
-.counter-header {
-    display: flex;
-    align-items: flex-start;
-    margin-bottom: 0.5rem;
-}
-
-.counter-controls {
-    margin-left: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.counter-label-text {
-    font-size: 0.75rem;
-    color: #6b7280;
-    font-weight: 500;
-}
-
-.counter-group {
-    display: flex;
-    align-items: center;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    background: white;
-    height: 32px;
-    width: fit-content;
-    overflow: hidden;
-}
-
-.counter-group button {
-    width: 30px;
-    height: 100%;
-    border: none;
-    background: none;
-    cursor: pointer;
-    font-size: 1.1rem;
-    color: #374151;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.counter-group button:hover {
-    background-color: #f3f4f6;
-}
-
-.counter-group input {
-    width: 35px !important;
-    height: 100% !important;
-    border-radius: 0 !important;
-    border: none !important;
-    border-left: 1px solid #d1d5db !important;
-    border-right: 1px solid #d1d5db !important;
-    text-align: center;
-    padding: 0 !important;
-    font-weight: bold;
-}
-
-/* ============================================================
-   4. ส่วนข้อมูลบุคคล (Person Input)
+   3. ส่วนข้อมูลบุคคล (Person Input)
    ============================================================ */
 .person-row {
     display: grid;
-    grid-template-columns: 60px 1fr;
+    grid-template-columns: 80px 1fr;
     gap: 1rem;
     align-items: flex-start;
     margin-bottom: 1rem;
@@ -156,100 +81,105 @@
 
 .person-fields {
     display: grid;
-    grid-template-columns: 1.5fr 3fr 3fr; 
+    grid-template-columns: 1.5fr 3.5fr 3.5fr; 
     gap: 1rem;
 }
 
 .divider-dashed {
     border: none;
     border-top: 1px dashed #e5e7eb;
-    margin: 1rem 0;
+    margin: 1.5rem 0;
 }
 
-/* ============================================================
-   5. ส่วนวัน และ เวลา (ปรับปรุงให้กดง่ายและเห็นไอคอน)
-   ============================================================ */
 .form-grid-three {
     display: grid;
-    grid-template-columns: 2fr 1fr 3fr; 
+    grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
-}
-
-.input-with-icon {
-    position: relative;
     max-width: 550px;
 }
 
-/* ไอคอนปฏิทิน/นาฬิกา */
-.input-icon {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 20px;
-    height: 20px;
-    background-repeat: no-repeat;
-    background-size: contain;
-    pointer-events: none; /* ให้คลิกทะลุไปโดนปุ่มปฏิทินข้างหลังได้ */
-    z-index: 1;
-    opacity: 0.6;
-}
-
-.calendar-icon {
-    background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" fill="%234B5563" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>');
-}
-
-.clock-icon {
-    background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" fill="%234B5563" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>');
-}
-
-/* หัวใจสำคัญ: ทำให้กดได้ทั้งช่อง โดยไม่ไปเบียดช่องอื่น */
-input[type="date"]::-webkit-calendar-picker-indicator,
-input[type="time"]::-webkit-calendar-picker-indicator {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    cursor: pointer;
-    opacity: 0; /* ซ่อนตัวกดดั้งเดิม แต่พื้นที่คลิกยังอยู่เต็มช่อง */
-    z-index: 2; /* ให้อยู่เหนือไอคอนและ input เพื่อให้กดตรงไหนก็ได้ */
-}
-
 /* ============================================================
-   6. ส่วนกล่องข้อมูลสีเข้ม (Step 2-4)
+   4. ส่วนพรีวิว (Modal / Popup) - ส่วนที่แก้ไขให้เด้งกลางจอ
    ============================================================ */
-.info-box {
-    background-color: white;
-    color: #111827;
-    padding: 1.5rem;
-    border-radius: 8px;
-    margin-top: 0.5rem;
-    border: 1px solid #d1d5db;
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6); /* พื้นหลังดำโปร่งแสง */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* ให้อยู่บนสุดเสมอ */
+    backdrop-filter: blur(4px); /* ทำพื้นหลังเบลอ */
 }
 
-.info-box .section-title {
-    color: #111827; 
-    margin-bottom: 1rem;
-    font-size: 1.1rem;
+.review-modal {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto; /* ถ้าข้อมูลยาวให้ Scroll ในป๊อปอัป */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: modalSlideUp 0.3s ease-out;
+}
+
+@keyframes modalSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-title {
+    color: #E57200;
+    font-size: 1.5rem;
     font-weight: bold;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #f3f4f6;
+    padding-bottom: 1rem;
 }
 
-.info-box textarea {
-    width: 100%;
-    background-color: #f9fafb;
-    color: #111827;
-    border: 1px solid #d1d5db;
-    padding: 1rem;
-    max-width: 100%;
+.review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.review-item.full {
+    grid-column: span 2;
+}
+
+.review-item label {
+    display: block;
+    font-size: 0.85rem;
+    color: #6b7280;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.review-item p {
     font-size: 1rem;
-    border-radius: 6px;
+    color: #111827;
+    margin: 0;
+}
+
+.preview-text-box {
+    background-color: #f9fafb;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    white-space: pre-wrap; /* ให้ขึ้นบรรทัดใหม่ตามที่พิมพ์ */
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #374151;
+    min-height: 100px;
 }
 
 /* ============================================================
-   7. ปุ่มดำเนินการ (Action Buttons)
+   5. ปุ่มดำเนินการ (Action Buttons)
    ============================================================ */
 .form-actions {
     display: flex;
@@ -260,6 +190,15 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     border-top: 1px solid #e5e7eb;
 }
 
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+    border-top: 1px solid #f3f4f6;
+    padding-top: 1.5rem;
+}
+
 .btn {
     padding: 0.75rem 1.5rem;
     border: none;
@@ -267,17 +206,21 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
+    transition: all 0.2s;
 }
 
 .btn-cancel {
-    background-color: #e5e7eb;
+    background-color: #f3f4f6;
     color: #4b5563;
+}
+
+.btn-cancel:hover {
+    background-color: #e5e7eb;
 }
 
 .btn-submit {
     background-color: #E57200;
     color: white;
-    transition: all 0.2s ease-in-out;
 }
 
 .btn-submit:not(:disabled):hover {
@@ -291,21 +234,58 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 /* ============================================================
-   8. แอนิเมชัน
+   6. อื่นๆ
    ============================================================ */
 .animate-fade-in {
     animation: fadeIn 0.4s ease-out forwards;
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
-.details-section {
-    display: flex;
-    flex-direction: column;
-    gap: 1.75rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #e5e7eb;
+/* ============================================================
+   ปรับส่วน Content Box ตามรูป: กว้าง, เตี้ย, สะอาดตา
+   ============================================================ */
+
+.info-box {
+    background: #ffffff;
+    padding: 1.5rem 2.5rem; /* ลดพื้นที่ว่างด้านบน-ล่างให้ดูกระชับ */
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    
+    /* ขยายความกว้างให้เกือบเต็มหน้าจอ */
+    max-width: 95%; 
+    width: 1250px; 
+    margin: 1rem auto;
+}
+
+.section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 1.25rem;
+}
+
+/* ปรับ Textarea ให้เตี้ยลงและสีข้อความชัดเจนเหมือนในรูป */
+.info-box textarea {
+    width: 100%;
+    min-height: 180px; /* ปรับให้เตี้ยลงแบบในรูป */
+    padding: 1.25rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #000000; /* เปลี่ยนสีข้อความเป็นสีดำสนิทเพื่อความชัดเจน */
+    background-color: #f9fafb; /* พื้นหลังเทาอ่อนๆ ตัดกับตัวหนังสือดำ */
+    transition: all 0.2s;
+    resize: none; /* ปิดการลากขยายเพื่อให้ Layout คงที่สวยงาม */
+}
+
+.info-box textarea:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #E57200;
+    box-shadow: 0 0 0 3px rgba(229, 114, 0, 0.1);
 }

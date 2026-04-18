@@ -1,54 +1,65 @@
+// src/App.tsx
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 
 import LoginPage from "./pages/Login"; 
 import DashboardLayout from "./pages/DashboardLayout";
 import UserDashboard from "./pages/UserDashboard";
-import AdminDashboard from "./pages/AdminDashboard"; // 1. Import AdminDashboard เพิ่ม
+import AdminDashboard from "./pages/AdminDashboard"; 
 import ReportForm from "./pages/ReportForm"; 
 import ManageDoc from "./pages/ManageDoc";
-import UserManage from './pages/UserManage';
+import UserManage from './pages/UserManage'; 
 import SearchResult from './pages/SearchResult';
+import UserManagement from './pages/UserManagement';
 
 const App: React.FC = () => {
-  // เช็กสถานะการ Login
+  // ตรวจสอบสถานะการ Login
   const isAuthenticated = localStorage.getItem("isLoggedIn") === "true";
   
-  // 2. ดึง Role จาก localStorage มาใช้ตัดสินใจเลือกหน้า
+  // ดึง Role มาเช็ค (ใช้ key "user_role" ให้ตรงกับที่เก็บใน Login.tsx)
   const userRole = localStorage.getItem("user_role"); 
 
   return (
-      <Routes>
-        <Route path="/" element={<LoginPage />} />
-        <Route path="/login" element={<LoginPage />} />
+    <Routes>
+      {/* Public Routes */}
+      <Route path="/" element={<LoginPage />} />
+      <Route path="/login" element={<LoginPage />} />
 
-        {/* ตรวจสอบว่า Login หรือยัง ถ้ายังให้ดีดไปหน้า Login */}
+      {/* Protected Routes (ต้อง Login ก่อน) */}
+      <Route 
+        path="/*" 
+        element={isAuthenticated ? <DashboardLayout /> : <Navigate to="/login" replace />}
+      >
+        {/* 1. หน้าหลัก: แยกตามสิทธิ์ Admin/User */}
         <Route 
-          path="/*" 
-          element={isAuthenticated ? <DashboardLayout /> : <Navigate to="/login" replace />}
-        >
-          {/* 3. ปรับ Route /home ให้เลือก Render ตาม Role */}
-          <Route 
-            path="home" 
-            element={userRole === 'admin' ? <AdminDashboard /> : <UserDashboard />} 
-          />
-          
-          <Route path="report-form" element={<ReportForm />} />
-          <Route path="manage" element={<ManageDoc />} />
-          
-          {/* 4. กั้นสิทธิ์หน้าจัดการ User เฉพาะ Admin เท่านั้น */}
-          <Route 
-            path="user-manage" 
-            element={userRole === 'admin' ? <UserManage /> : <Navigate to="/home" replace />} 
-          />
-          
-          <Route path="search" element={<SearchResult />} />
-          
-          {/* ถ้าระบุ path ไม่ถูก ให้เด้งกลับหน้า home หลักของแต่ละ Role */}
-          <Route path="*" element={<Navigate to="/home" replace />} />
-        </Route>
-      </Routes>
+          path="home" 
+          element={userRole === 'admin' ? <AdminDashboard /> : <UserDashboard />} 
+        />
+        
+        {/* 2. เมนูทั่วไป */}
+        <Route path="report-form" element={<ReportForm />} />
+        <Route path="manage" element={<ManageDoc />} />
+        <Route path="search" element={<SearchResult />} />
+        
+        {/* 3. หน้าจัดการผู้ใช้: ป้องกันด้วย Route Guard เฉพาะ Admin เท่านั้น */}
+        <Route 
+          path="users" 
+          element={
+            userRole === 'admin' 
+              ? <UserManagement /> 
+              : <Navigate to="/home" replace />
+          } 
+        />
+        
+        {/* หน้าจัดการเดิม (ถ้าไม่ได้ใช้สามารถลบออกได้) */}
+        <Route path="user-manage" element={<UserManage />} />
+
+        {/* 4. กรณีพิมพ์ URL ไม่ถูกต้อง ให้ดีดกลับไปหน้าหลัก */}
+        <Route path="*" element={<Navigate to="home" replace />} />
+      </Route>
+    </Routes>
   );
 };
 
+// สำคัญ: ต้องมีการ Export Default เพื่อให้ไฟล์อื่น (เช่น main.tsx) เรียกใช้ได้
 export default App;

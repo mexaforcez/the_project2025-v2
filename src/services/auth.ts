@@ -6,9 +6,8 @@ import {
   assertApiBaseUrl,
 } from "../config/api";
 
-/**
- * 1. Login — credentials: include ผ่าน apiFetch
- */
+// --- 1. USER MANAGEMENT SECTION ---
+
 export const login = async (username: string, password: string) => {
   assertApiBaseUrl();
   const response = await apiFetch("/user_management/login", {
@@ -28,6 +27,19 @@ export const login = async (username: string, password: string) => {
   return response.json();
 };
 
+export const logout = async () => {
+  try {
+    await apiFetch("/user_management/logout", {
+      method: "POST",
+    });
+  } catch (e) {
+    console.error("Logout error", e);
+  } finally {
+    localStorage.clear();
+    window.location.href = "/login";
+  }
+};
+
 export const getMyProfile = async () => {
   const response = await apiFetch("/user_management/me", {
     method: "GET",
@@ -39,6 +51,20 @@ export const getMyProfile = async () => {
 
   return response.json();
 };
+
+export const listUsers = async () => {
+  const response = await apiFetch("/user_management/users", {
+    method: "GET",
+  });
+
+  if (!response.ok) {
+    throw new Error("ไม่สามารถดึงรายชื่อผู้ใช้ได้");
+  }
+
+  return response.json() as Promise<any[]>;
+};
+
+// --- 2. DOCUMENT & CASE SECTION ---
 
 export const getAllDocuments = async () => {
   const response = await apiFetch("/documents", {
@@ -67,9 +93,6 @@ export const uploadCaseJson = async (caseData: unknown) => {
   return response.json();
 };
 
-/**
- * ค้นหา — backend ตอบ { results, count, ... } ไม่ใช่ array เปล่าๆ
- */
 export const searchCases = async (keyword: string) => {
   const response = await apiFetch(
     `/search/?q=${encodeURIComponent(keyword)}`,
@@ -93,28 +116,32 @@ export const deleteCase = async (caseId: number | string) => {
   return response.json();
 };
 
-/**
- * ดาวน์โหลดเอกสารตามสิทธิ์ — ใช้ GET /documents/{id}/download (ไม่ใช่ /search/download)
+/** * ฟังก์ชันดาวน์โหลดเอกสาร (รวมเป็นเวอร์ชันเดียวที่รองรับ Query Parameter แล้ว)
  */
-export async function downloadCaseFile(caseId: number | string): Promise<void> {
-  const res = await apiFetchBlob(`/documents/${caseId}/download`, {
+export async function downloadCaseFile(caseId: number | string, version: string = 'auto'): Promise<void> {
+  const res = await apiFetchBlob(`/documents/${caseId}/download?version=${version}`, {
     method: "GET",
   });
+
   if (!res.ok) {
-    const text = await res.text();
-    throw new Error(text || "ดาวน์โหลดไม่สำเร็จ");
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.detail || "ดาวน์โหลดไม่สำเร็จ");
   }
+
   const blob = await res.blob();
   const disp = res.headers.get("Content-Disposition");
   let filename = `case-${caseId}.docx`;
+
   if (disp) {
     const m = /filename\*?=(?:UTF-8'')?["']?([^";\n]+)/i.exec(disp);
     if (m) {
       filename = decodeURIComponent(m[1].replace(/["']/g, "").trim());
     }
   }
+
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
+  a.style.display = "none";
   a.href = url;
   a.download = filename;
   document.body.appendChild(a);
@@ -123,20 +150,7 @@ export async function downloadCaseFile(caseId: number | string): Promise<void> {
   URL.revokeObjectURL(url);
 }
 
-export const logout = async () => {
-  try {
-    await apiFetch("/user_management/logout", {
-      method: "POST",
-    });
-  } catch (e) {
-    console.error("Logout error", e);
-  } finally {
-    localStorage.clear();
-    window.location.href = "/login";
-  }
-};
 
-/** สรุป dashboard (admin เท่านั้น) — GET /admin/dashboard */
 export async function getAdminDashboard() {
   const response = await apiFetch("/admin/dashboard", {
     method: "GET",
@@ -158,6 +172,8 @@ export async function getAdminDashboard() {
     };
   }>;
 }
+
+// --- 4. LOCAL PROFILE STORAGE (LEGACY/UI) ---
 
 const PROFILE_EXTRA_KEY = "dm_profile_extra";
 
@@ -185,20 +201,74 @@ export function saveLocalProfileExtra(data: LocalProfileExtra): void {
   localStorage.setItem(PROFILE_EXTRA_KEY, JSON.stringify(data));
 }
 
-/**
- * หลังบ้านยังไม่มี PATCH โปรไฟล์ส่วนตัว — เก็บฟิลด์เสริมใน localStorage เครื่องนี้เท่านั้น
- */
 export async function updateMyProfile(partial: LocalProfileExtra): Promise<void> {
   const prev = loadLocalProfileExtra();
   saveLocalProfileExtra({ ...prev, ...partial });
 }
 
-/** Backend ยังไม่มี endpoint อัปโหลด PDF สำหรับ AI — เก็บไว้ให้ compile และแจ้งชัด */
-export async function uploadPdfForAi(_file: File): Promise<never> {
-  throw new Error(
-    "ยังไม่มี API อัปโหลด PDF บน backend — ใช้รายงานผ่านฟอร์ม (ReportForm) แทน"
-  );
-}
-
-/** สำหรับที่ต้องเปิด URL เอง (เช่น legacy) — ใช้ downloadCaseFile แทนจะดีกว่า */
 export { apiUrl };
+
+/** ลบผู้ใช้งาน (Admin Only) — DELETE /user_management/admin/users/{user_id} */
+export const deleteUser = async (userId: number | string) => {
+  const response = await apiFetch(`/user_management/admin/users/${userId}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.detail || "ไม่สามารถลบผู้ใช้งานได้");
+  }
+
+  return response.json();
+};
+
+/**
+ * เส้นที่ 1: ดึงข้อมูล Case มาเพื่อ Preview
+ * GET /documents/{caseId}
+ */
+export const getCaseById = async (caseId: number | string) => {
+  const response = await apiFetch(`/documents/${caseId}`, {
+    method: "GET",
+  });
+  if (!response.ok) throw new Error("ไม่สามารถดึงข้อมูลพรีวิวได้");
+  return response.json();
+};
+
+/**
+ * เส้นที่ 2: สั่งให้ Backend สร้างเอกสาร .docx
+ * POST /documents/cases/{caseId}/generate-files
+ */
+export const generateCaseFiles = async (caseId: number | string) => {
+  const response = await apiFetch(`/documents/cases/${caseId}/generate-files`, {
+    method: "POST",
+  });
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.detail || "ไม่สามารถสั่งสร้างเอกสารได้");
+  }
+  return response.json();
+};
+
+export const register = async (username: string, password: string, role: string = 'user') => {
+  // เปลี่ยนมาใช้ apiFetch เพื่อให้ระบบแนบ Token และ Base URL ให้อัตโนมัติ
+  const response = await apiFetch("/user_management/admin/users", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ 
+        username, 
+        password, 
+        role: role.toLowerCase(), // Backend ส่วนใหญ่มักรับเป็นตัวพิมพ์เล็ก
+        is_active: true 
+    }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    // ดึง error detail จาก backend มาแสดง
+    throw new Error(errorData.detail || "ไม่สามารถลงทะเบียนผู้ใช้ได้");
+  }
+
+  return response.json();
+};
