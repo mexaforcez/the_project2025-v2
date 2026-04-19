@@ -190,7 +190,7 @@ const DocumentCatalog: React.FC<DocumentCatalogProps> = ({
             <div className="modal-body">
               <div className="preview-section">
                 <label>สรุปข้อเท็จจริง:</label>
-                <div className="preview-text-box">
+                <div className="preview-text-box preview-text-box--fact">
                   {previewData.fact_summary || 'ไม่มีข้อมูล'}
                 </div>
               </div>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Icon } from '@iconify/react';
 import '../styles/ManageDoc.css';
 import { getAllCases, deleteCase, downloadCaseFile, getCaseById } from '../services/auth';
@@ -15,6 +16,7 @@ interface CaseData {
 }
 
 const ManageDoc: React.FC = () => {
+  const navigate = useNavigate();
   const [cases, setCases] = useState<CaseData[]>([]);
   const [loading, setLoading] = useState(true);
   
@@ -119,6 +121,16 @@ const ManageDoc: React.FC = () => {
                       >
                         <Icon icon="material-symbols:visibility-outline-rounded" />
                       </button>
+                      {item.can_view_unblinded && (
+                        <button
+                          title="แก้ไขข้อมูลคดี"
+                          type="button"
+                          className="action-btn edit"
+                          onClick={() => navigate(`/manage/edit/${item.id}`)}
+                        >
+                          <Icon icon="material-symbols:edit-rounded" />
+                        </button>
+                      )}
                       <button
                         title="ดาวน์โหลด (แบบปกปิด)"
                         className="action-btn download"
@@ -162,7 +174,7 @@ const ManageDoc: React.FC = () => {
             <div className="modal-body">
               <div className="preview-section">
                 <label>สรุปข้อเท็จจริง:</label>
-                <div className="preview-text-box">{previewData.fact_summary || "ไม่มีข้อมูล"}</div>
+                <div className="preview-text-box preview-text-box--fact">{previewData.fact_summary || "ไม่มีข้อมูล"}</div>
               </div>
               <div className="preview-section">
                 <label>ข้อกฎหมาย:</label>

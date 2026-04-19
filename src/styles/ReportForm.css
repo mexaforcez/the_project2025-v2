@@ -119,9 +119,9 @@
     background: white;
     padding: 2.5rem;
     border-radius: 16px;
-    width: 90%;
-    max-width: 850px;
-    max-height: 90vh;
+    width: min(96vw, 1100px);
+    max-width: 96%;
+    max-height: 92vh;
     overflow-y: auto; /* ถ้าข้อมูลยาวให้ Scroll ในป๊อปอัป */
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     animation: modalSlideUp 0.3s ease-out;
@@ -176,6 +176,14 @@
     line-height: 1.5;
     color: #374151;
     min-height: 100px;
+}
+
+.preview-text-box--fact {
+    min-height: clamp(220px, 42vh, 520px);
+    max-height: min(56vh, 600px);
+    overflow-y: auto;
+    padding: 1rem 1.125rem;
+    line-height: 1.65;
 }
 
 /* ============================================================
@@ -269,6 +277,10 @@
 }
 
 /* ปรับ Textarea ให้เตี้ยลงและสีข้อความชัดเจนเหมือนในรูป */
+.details-section.step-fact-summary .info-box textarea {
+    min-height: clamp(280px, 48vh, 560px);
+}
+
 .info-box textarea {
     width: 100%;
     min-height: 180px; /* ปรับให้เตี้ยลงแบบในรูป */

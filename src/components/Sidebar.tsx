@@ -43,7 +43,7 @@ const Sidebar: React.FC = () => {
         <Icon icon="material-symbols:description-outline-rounded" className="nav-icon" /> แบบฟอร์มรายงาน
       </Link>
 
-      <Link to="/manage" className={`nav-item ${location.pathname === '/manage' ? 'active' : ''}`}>
+      <Link to="/manage" className={`nav-item ${location.pathname.startsWith('/manage') ? 'active' : ''}`}>
         <Icon icon="material-symbols:edit-document-rounded" className="nav-icon" /> จัดการเอกสาร
       </Link>
 

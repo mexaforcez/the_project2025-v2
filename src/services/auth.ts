@@ -234,6 +234,43 @@ export const getCaseById = async (caseId: number | string) => {
   return response.json();
 };
 
+/** Payload ตรงกับ CaseRequest ฝั่ง FastAPI — PUT /documents/{case_id} */
+export type CaseUpdatePayload = {
+  victim_name?: string;
+  suspect_name: string;
+  event_date: string;
+  fact_summary: string;
+  legal_basis: string;
+  prosecutor_opinion: string;
+  filename?: string | null;
+  casetype?: string | null;
+};
+
+export const updateCase = async (
+  caseId: number | string,
+  payload: CaseUpdatePayload
+) => {
+  const response = await apiFetch(`/documents/${caseId}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) {
+    const errorData = (await response.json().catch(() => ({}))) as {
+      detail?: string | { msg?: string }[];
+    };
+    const d = errorData.detail;
+    let msg = "อัปเดตไม่สำเร็จ";
+    if (typeof d === "string") msg = d;
+    else if (Array.isArray(d) && d.length)
+      msg = d.map((x) => (typeof x === "object" && x && "msg" in x ? String((x as { msg: string }).msg) : String(x))).join(" ");
+    throw new Error(msg);
+  }
+  return response.json();
+};
+
 /**
  * เส้นที่ 2: สั่งให้ Backend สร้างเอกสาร .docx
  * POST /documents/cases/{caseId}/generate-files

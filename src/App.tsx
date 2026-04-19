@@ -8,6 +8,7 @@ import UserDashboard from "./pages/UserDashboard";
 import AdminDashboard from "./pages/AdminDashboard"; 
 import ReportForm from "./pages/ReportForm"; 
 import ManageDoc from "./pages/ManageDoc";
+import EditDocument from "./pages/EditDocument";
 import UserManage from './pages/UserManage'; 
 import SearchResult from './pages/SearchResult';
 import UserManagement from './pages/UserManagement';
@@ -39,6 +40,7 @@ const App: React.FC = () => {
         {/* 2. เมนูทั่วไป */}
         <Route path="report-form" element={<ReportForm />} />
         <Route path="manage" element={<ManageDoc />} />
+        <Route path="manage/edit/:caseId" element={<EditDocument />} />
         <Route path="search" element={<SearchResult />} />
         
         {/* 3. หน้าจัดการผู้ใช้: ป้องกันด้วย Route Guard เฉพาะ Admin เท่านั้น */}

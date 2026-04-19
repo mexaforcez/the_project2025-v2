@@ -31,11 +31,11 @@ const PersonInputRow = React.memo(({ label, person, onUpdate, titleOptions }: an
     </div>
 ));
 
-const StepContentBox = ({ title, placeholder, value, onChange }: any) => (
-    <div className="details-section animate-fade-in">
+const StepContentBox = ({ title, placeholder, value, onChange, tall }: any) => (
+    <div className={`details-section animate-fade-in${tall ? ' step-fact-summary' : ''}`}>
         <div className="info-box">
             <h2 className="section-title">{title}</h2>
-            <textarea rows={8} placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)}></textarea>
+            <textarea rows={tall ? 16 : 8} placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)}></textarea>
         </div>
     </div>
 );
@@ -137,7 +137,7 @@ const ReportForm = () => {
                         </div>
                     </div>
                 );
-            case 2: return <StepContentBox title="สรุปข้อเท็จจริง" placeholder="พิมพ์ข้อเท็จจริง..." value={fact_summary} onChange={setFact_summary} />;
+            case 2: return <StepContentBox title="สรุปข้อเท็จจริง" placeholder="พิมพ์ข้อเท็จจริง..." value={fact_summary} onChange={setFact_summary} tall />;
             case 3: return <StepContentBox title="ข้อกฎหมาย" placeholder="ระบุตัวบทกฎหมาย..." value={legal_basis} onChange={setLegal_basis} />;
             case 4: return <StepContentBox title="ความเห็นพนักงานอัยการ" placeholder="ระบุความเห็น..." value={prosecutor_opinion} onChange={setProsecutor_opinion} />;
             default: return null;
@@ -192,7 +192,7 @@ const ReportForm = () => {
                             <div className="review-item"><label>วันเวลาที่เกิดเหตุ:</label><p>{incidentDate} {incidentTime}</p></div>
                             <div className="review-item"><label>ผู้เสียหาย:</label><p>{victim.title}{victim.firstName} {victim.lastName}</p></div>
                             <div className="review-item"><label>ผู้ต้องหา:</label><p>{suspect.title}{suspect.firstName} {suspect.lastName}</p></div>
-                            <div className="review-item full"><label>สรุปข้อเท็จจริง:</label><div className="preview-text-box">{fact_summary}</div></div>
+                            <div className="review-item full"><label>สรุปข้อเท็จจริง:</label><div className="preview-text-box preview-text-box--fact">{fact_summary}</div></div>
                             <div className="review-item full"><label>ข้อกฎหมาย:</label><div className="preview-text-box">{legal_basis}</div></div>
                             <div className="review-item full"><label>ความเห็นพนักงานอัยการ:</label><div className="preview-text-box">{prosecutor_opinion}</div></div>
                         </div>
