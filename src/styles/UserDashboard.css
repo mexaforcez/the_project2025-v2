@@ -1,131 +1,161 @@
-:root {
-  --primary-color: #2563eb;
-  --bg-color: #f8fafc;
-  --card-bg: #ffffff;
-  --text-main: #1e293b;
-  --text-sub: #64748b;
-  --border-color: #e2e8f0;
+/* หน้าหลัก user — คลังเอกสารแบบ catalog */
+
+.user-home-catalog {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-bottom: 32px;
 }
 
-.dashboard-container {
-  padding: 2rem;
-  background-color: var(--bg-color);
-  min-height: 100vh;
-  font-family: 'Sarabun', sans-serif;
-  color: var(--text-main);
+.user-home-header {
+  margin-bottom: 24px;
 }
 
-.dashboard-header {
-  margin-bottom: 2rem;
+.user-home-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px 0;
 }
 
-.dashboard-header h1 {
-  font-size: 1.8rem;
-  margin-bottom: 0.5rem;
-}
-
-/* Stats Section */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
-}
-
-.stat-card {
-  background: var(--card-bg);
-  padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-  border: 1px solid var(--border-color);
-  transition: transform 0.2s;
-}
-
-.stat-card:hover {
-  transform: translateY(-5px);
-}
-
-.stat-card h3 {
-  font-size: 1rem;
-  color: var(--text-sub);
-  margin-bottom: 0.75rem;
-}
-
-.stat-number {
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: var(--primary-color);
+.user-home-subtitle {
   margin: 0;
+  font-size: 0.95rem;
+  color: #64748b;
 }
 
-/* Recent Docs Table */
-.recent-docs-section {
-  background: var(--card-bg);
-  padding: 1.5rem;
+.user-home-loading,
+.user-home-empty,
+.user-home-error {
+  padding: 48px 24px;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
   border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  color: #475569;
 }
 
-.recent-docs-section h2 {
-  font-size: 1.25rem;
-  margin-bottom: 1.5rem;
-}
-
-.table-responsive {
-  overflow-x: auto;
-}
-
-.docs-table {
-  width: 100%;
-  border-collapse: collapse;
+.user-home-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+  margin-bottom: 20px;
   text-align: left;
 }
 
-.docs-table th {
-  padding: 1rem;
-  border-bottom: 2px solid var(--border-color);
-  color: var(--text-sub);
-  font-weight: 600;
+.catalog-scroll {
+  width: 100%;
 }
 
-.docs-table td {
-  padding: 1rem;
-  border-bottom: 1px solid var(--border-color);
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  align-items: stretch;
 }
 
-.doc-title {
-  font-weight: 500;
-  color: var(--primary-color);
+.catalog-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: box-shadow 0.2s, border-color 0.2s;
 }
 
-/* Status Badges */
-.status-badge {
-  padding: 0.25rem 0.75rem;
-  border-radius: 20px;
-  font-size: 0.85rem;
+.catalog-card:hover {
+  border-color: #fdba74;
+  box-shadow: 0 8px 24px -8px rgba(229, 114, 0, 0.2);
 }
 
-.status-badge.done {
-  background-color: #dcfce7;
-  color: #166534;
+.catalog-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.status-badge.pending {
-  background-color: #fef9c3;
-  color: #854d0e;
+.catalog-id {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #e57200;
+  letter-spacing: 0.04em;
 }
 
-.btn-view {
-  background: none;
-  border: 1px solid var(--primary-color);
-  color: var(--primary-color);
-  padding: 0.4rem 0.8rem;
-  border-radius: 6px;
+.catalog-casetype {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.catalog-snippet {
+  margin: 0;
+  flex: 1;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #475569;
+  min-height: 4.5em;
+}
+
+.catalog-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.catalog-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s;
+  font-size: 22px;
+  transition: background 0.15s, color 0.15s;
 }
 
-.btn-view:hover {
-  background: var(--primary-color);
-  color: white;
+.catalog-icon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.catalog-icon-btn.preview {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.catalog-icon-btn.preview:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.catalog-icon-btn.download {
+  color: #16a34a;
+  background: #f0fdf4;
+}
+
+.catalog-icon-btn.download:hover:not(:disabled) {
+  background: #dcfce7;
+}
+
+.catalog-icon-btn.full {
+  color: #0d9488;
+  background: #f0fdfa;
+}
+
+.catalog-icon-btn.full:hover:not(:disabled) {
+  background: #ccfbf1;
+}
+
+@media (max-width: 480px) {
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
 }

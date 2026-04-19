@@ -116,6 +116,13 @@
 .result-actions {
     display: flex;
     gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.result-actions .action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .google-btn-gray, .google-btn-orange {
@@ -146,6 +153,24 @@
 .google-btn-orange:hover {
     background-color: #c25e00;
     box-shadow: 0 2px 4px rgba(229, 114, 0, 0.3);
+}
+
+/* ดาวน์โหลดฉบับเต็ม (ผู้สร้างเอกสาร) — คู่กับปุ่มส้ม */
+.google-btn-full-doc {
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid #0d9488;
+    background-color: #ffffff;
+    color: #0f766e;
+    transition: all 0.2s;
+}
+
+.google-btn-full-doc:hover {
+    background-color: #f0fdfa;
+    border-color: #0f766e;
 }
 
 /* ข้อความแจ้งสถานะ */

@@ -10,6 +10,8 @@ interface CaseData {
   fact_summary?: string;
   legal_basis?: string;
   prosecutor_opinion?: string;
+  /** true เมื่อเป็นผู้สร้างเอกสาร — ดาวน์โหลดฉบับเต็มได้ */
+  can_view_unblinded?: boolean;
 }
 
 const ManageDoc: React.FC = () => {
@@ -50,12 +52,21 @@ const ManageDoc: React.FC = () => {
     }
   };
 
-  const handleDownload = async (id: number) => {
+  const handleDownloadBlinded = async (id: number) => {
     try {
-      await downloadCaseFile(id);
+      await downloadCaseFile(id, 'blind');
     } catch (e) {
       console.error(e);
       alert("ดาวน์โหลดไม่สำเร็จ");
+    }
+  };
+
+  const handleDownloadUnblinded = async (id: number) => {
+    try {
+      await downloadCaseFile(id, 'unblinded');
+    } catch (e) {
+      console.error(e);
+      alert("ดาวน์โหลดฉบับเต็มไม่สำเร็จ หรือไม่มีสิทธิ์");
     }
   };
 
@@ -108,13 +119,22 @@ const ManageDoc: React.FC = () => {
                       >
                         <Icon icon="material-symbols:visibility-outline-rounded" />
                       </button>
-                      <button 
-                        title="ดาวน์โหลด" 
-                        className="action-btn download" 
-                        onClick={() => handleDownload(item.id)}
+                      <button
+                        title="ดาวน์โหลด (แบบปกปิด)"
+                        className="action-btn download"
+                        onClick={() => handleDownloadBlinded(item.id)}
                       >
                         <Icon icon="material-symbols:download-rounded" />
                       </button>
+                      {item.can_view_unblinded && (
+                        <button
+                          title="ดาวน์โหลดฉบับเต็ม (ไม่ปกปิด)"
+                          className="action-btn download-full"
+                          onClick={() => handleDownloadUnblinded(item.id)}
+                        >
+                          <Icon icon="material-symbols:file-save-outline-rounded" />
+                        </button>
+                      )}
                       <button 
                         title="ลบ" 
                         className="action-btn delete" 

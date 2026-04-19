@@ -152,6 +152,9 @@
 .action-btn.download { color: #16a34a; }
 .action-btn.download:hover { background-color: #f0fdf4; }
 
+.action-btn.download-full { color: #0d9488; }
+.action-btn.download-full:hover { background-color: #f0fdfa; }
+
 .action-btn.delete { color: #dc2626; }
 .action-btn.delete:hover { background-color: #fef2f2; }
 
