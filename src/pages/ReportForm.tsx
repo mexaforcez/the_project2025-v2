@@ -65,7 +65,7 @@ const ReportForm = () => {
     }, []);
 
     const isStepValid = () => {
-        if (currentStep === 1) return victim.title && victim.firstName && victim.lastName && suspect.title && suspect.firstName && suspect.lastName && incidentDate && incidentTime && casetype;
+        if (currentStep === 1) return suspect.title && suspect.firstName && suspect.lastName && incidentDate && incidentTime && casetype;
         if (currentStep === 2) return fact_summary.trim().length > 0;
         if (currentStep === 3) return legal_basis.trim().length > 0;
         if (currentStep === 4) return prosecutor_opinion.trim().length > 0;
@@ -78,7 +78,7 @@ const ReportForm = () => {
     
     // เตรียมข้อมูล Payload
     const formData = {
-        victim_name: `${victim.title}${victim.firstName} ${victim.lastName}`,
+        victim_name: `${victim.title}${victim.firstName} ${victim.lastName}`.trim(),
         suspect_name: `${suspect.title}${suspect.firstName} ${suspect.lastName}`,
         event_date: `${incidentDate} เวลา ${incidentTime} น.`,
         fact_summary,

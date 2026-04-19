@@ -1,5 +1,15 @@
 /* src/styles/AdminDashboard.css */
 
+.admin-dashboard-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-bottom: 32px;
+}
+
+.admin-dashboard-container .document-catalog {
+    margin-top: 8px;
+}
+
 /* 1. หัวข้อหลัก Dashboard - ปรับให้สีเข้มและเด่นชัด */
 .dashboard-title {
     color: #111827 !important; /* สีดำเข้ม */
